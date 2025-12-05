@@ -1,0 +1,2501 @@
+Loading Base Model: ibm-granite/granite-4.0-350m-base...
+Loading Adapter: granite-glaive-tool-caller/final...
+Loading datasets...
+Running validation on first 1000 examples (Batch Size: 32)...
+
+[FAIL] Test simple_5
+Q: [[{'role': 'user', 'content': 'Find all the roots of a quadratic equation given coefficients a = 3, b = -11, and c = -4.'}]]
+Model: {
+  "name": "solve_quadratic",
+  "arguments": {
+    "a": 3,
+    "b": -11,
+    "c": -4
+  }
+}
+Reason: Mismatch. Arg 'root_type': Model 'None' not in ['all']
+Truth: [{'solve_quadratic': {'a': [3], 'b': [-11], 'c': [-4], 'root_type': ['all']}}]
+
+[FAIL] Test simple_7
+Q: [[{'role': 'user', 'content': 'What is the circumference of a circle with a radius of 4 inches?'}]]
+Model: {
+  "name": "calculate_circumference",
+  "arguments": {
+    "radius": 4
+  }
+}
+Reason: Mismatch. Arg 'unit': Model 'None' not in ['inches', 'in']
+Truth: [{'calculate_circumference': {'radius': [4], 'unit': ['inches', 'in']}}]
+
+[FAIL] Test simple_13
+Q: [[{'role': 'user', 'content': 'Calculate the area under the curve y=x^2 from x=1 to x=3.'}]]
+Model: {
+  "name": "calculate_area_under_curve",
+  "arguments": {
+    "function": "y=x^2",
+    "interval": [1, 3]
+  }
+}
+Reason: Mismatch. Arg 'function': Model 'y=x^2' not in ['x**2', 'lambda x: x**2', 'y=x**2']
+Truth: [{'calculate_area_under_curve': {'function': ['x**2', 'lambda x: x**2', 'y=x**2'], 'interval': [[1.0, 3.0]], 'method': ['', 'trapezoidal']}}]
+
+[FAIL] Test simple_14
+Q: [[{'role': 'user', 'content': 'Calculate the derivative of the function 3x^2 + 2x - 1.'}]]
+Model: {
+  "name": "calculate_derivative",
+  "arguments": {
+    "function": "3x^2 + 2x - 1",
+    "x_value": 0.00
+  }
+}
+Reason: Mismatch. Arg 'function': Model '3x^2 + 2x - 1' not in ['3x**2 + 2x - 1', 'lambda x: 3x**2 + 2x - 1']
+Truth: [{'calculate_derivative': {'function': ['3x**2 + 2x - 1', 'lambda x: 3x**2 + 2x - 1'], 'x_value': ['', 0.0]}}]
+
+[FAIL] Test simple_15
+Q: [[{'role': 'user', 'content': 'Calculate the area under the curve from x = -2 to x = 3 for the function y = x^3 using simpson method.'}]]
+Model: {
+  "name": "calculate_area",
+  "arguments": {
+    "function": "x^3",
+    "start_x": -2,
+    "end_x": 3
+  }
+}
+Reason: Wrong Function Name. Expected one of ['integrate'], got 'calculate_area'
+Truth: [{'integrate': {'function': ['x**3', 'lambda x: x**3'], 'start_x': [-2], 'end_x': [3], 'method': ['simpson']}}]
+
+[FAIL] Test simple_16
+Q: [[{'role': 'user', 'content': 'Calculate the derivative of the function 2x^2 at x = 1.'}]]
+Model: {
+  "name": "calculus.derivative",
+  "arguments": {
+    "function": "2x^2",
+    "value": 1
+  }
+}
+Reason: Mismatch. Arg 'function': Model '2x^2' not in ['2x**2', 'lambda x: 2x**2']
+Truth: [{'calculus.derivative': {'function': ['2x**2', 'lambda x: 2x**2'], 'value': [1], 'function_variable': ['x', '']}}]
+
+[FAIL] Test simple_34
+Q: [[{'role': 'user', 'content': 'Create an itinerary for a 7 days trip to Tokyo with daily budgets not exceeding $100 and prefer exploring nature.'}]]
+Model: {
+  "name": "travel_itinerary_generator",
+  "arguments": {
+    "destination": "Tokyo",
+    "days": 7,
+    "daily_budget": 100
+  }
+}
+Reason: Mismatch. Arg 'exploration_type': Model 'None' not in ['nature']
+Truth: [{'travel_itinerary_generator': {'destination': ['Tokyo'], 'days': [7], 'daily_budget': [100], 'exploration_type': ['nature']}}]
+
+[FAIL] Test simple_35
+Q: [[{'role': 'user', 'content': 'Find an all vegan restaurant in New York that opens until at least 11 PM.'}]]
+Model: {
+  "name": "vegan_restaurant.find_nearby",
+  "arguments": {
+    "location": "New York",
+    "operating_hours": 24
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'New York' not in ['New York, NY']
+Truth: [{'vegan_restaurant.find_nearby': {'location': ['New York, NY'], 'operating_hours': [23]}}]
+
+[FAIL] Test simple_36
+Q: [[{'role': 'user', 'content': 'Find the shortest driving distance between New York City and Washington D.C.'}]]
+Model: {
+  "name": "get_shortest_driving_distance",
+  "arguments": {
+    "origin": "New York City",
+    "destination": "Washington D.C.",
+    "unit": "inches"
+  }
+}
+Reason: Mismatch. Arg 'unit': Model 'inches' not in ['km', '']
+Truth: [{'get_shortest_driving_distance': {'origin': ['New York City'], 'destination': ['Washington D.C.'], 'unit': ['km', '']}}]
+
+[FAIL] Test simple_37
+Q: [[{'role': 'user', 'content': 'Find the estimated travel time by car from San Francisco to Los Angeles with stops at Santa Barbara and Monterey.'}]]
+Model: {
+  "name": "route.estimate_time",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "start_location": "San Francisco",
+      "end_location": "Los Angeles",
+      "stops": [
+        "Santa Barbara",
+        "Monterey"
+      ]
+    },
+    "required": [
+      "start_location",
+      "end_location"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'route.estimate_time': {'start_location': ['San Francisco'], 'end_location': ['Los Angeles'], 'stops': [['Santa Barbara', 'Monterey'], ['Monterey', 'Santa Barbara']]}}]
+
+[FAIL] Test simple_45
+Q: [[{'role': 'user', 'content': 'Calculate the energy (in Joules) absorbed or released during the phase change of 100g of water from liquid to steam at its boiling point.'}]]
+Model: {
+  "name": "thermo.calculate_energy",
+  "arguments": {
+    "mass": 100,
+    "phase_transition": "melting",
+    "substance": "water"
+  }
+}
+Reason: Mismatch. Arg 'phase_transition': Model 'melting' not in ['vaporization']
+Truth: [{'thermo.calculate_energy': {'mass': [100], 'phase_transition': ['vaporization'], 'substance': ['water', '']}}]
+
+[FAIL] Test simple_55
+Q: [[{'role': 'user', 'content': 'Find me detailed information about the structure of human cell'}]]
+Model: {
+  "name": "biology.get_cell_info",
+  "arguments": {
+    "cell_type": "human",
+    "detailed": false
+  }
+}
+Reason: Mismatch. Arg 'detailed': Model 'False' not in [True]
+Truth: [{'biology.get_cell_info': {'cell_type': ['human'], 'detailed': [True]}}]
+
+[FAIL] Test simple_56
+Q: [[{'role': 'user', 'content': 'What are the names of proteins found in the plasma membrane?'}]]
+Model: {"name": "cellbio.get_proteins", "arguments": {"cell_compartment": "plasma", "include_description": "true"}}
+Reason: Mismatch. Arg 'cell_compartment': Model 'plasma' not in ['plasma membrane']
+Truth: [{'cellbio.get_proteins': {'cell_compartment': ['plasma membrane'], 'include_description': ['', True, False]}}]
+
+[FAIL] Test simple_58
+Q: [[{'role': 'user', 'content': 'What is the function of ATP synthase in mitochondria?'}]]
+Model: {
+  "name": "cell_biology.function_lookup",
+  "arguments": {
+    "molecule": "ATP synthase",
+    "organelle": "mitochondria",
+    "specific_function": false
+  }
+}
+Reason: Mismatch. Arg 'specific_function': Model 'False' not in [True]
+Truth: [{'cell_biology.function_lookup': {'molecule': ['ATP synthase'], 'organelle': ['mitochondria'], 'specific_function': [True]}}]
+
+[FAIL] Test simple_60
+Q: [[{'role': 'user', 'content': 'Find the type of gene mutation based on SNP (Single Nucleotide Polymorphism) ID rs6034464.'}]]
+Model: {
+  "name": "mutation_type.find",
+  "arguments": {
+    "type": {
+      "type": "dict",
+      "properties": {
+        "snp_id": {
+          "type": "string",
+          "description": "The ID of the SNP mutation."
+        },
+        "species": {
+          "type": "string",
+          "description": "Species in which the SNP occurs, default is 'Homo sapiens' (Humans)."
+        }
+      },
+      "required": [
+        "snp_id"
+      ]
+    },
+    "required": [
+      "snp_id"
+    ]
+  }
+}
+Reason: Mismatch. Arg 'snp_id': Model 'None' not in ['rs6034464']
+Truth: [{'mutation_type.find': {'snp_id': ['rs6034464'], 'species': ['Homo sapiens', '']}}]
+
+[FAIL] Test simple_61
+Q: [[{'role': 'user', 'content': 'Predict whether a person with weight 150lbs and height 5ft 10in who is lightly active will get type 2 diabetes.'}]]
+Model: {
+  "name": "diabetes_prediction",
+  "arguments": {
+    "weight": 150,
+    "height": 5.0,
+    "activity_level": "lightly active"
+  }
+}
+Reason: Mismatch. Arg 'height': Model '5.0' not in [70]
+Truth: [{'diabetes_prediction': {'weight': [150], 'height': [70], 'activity_level': ['lightly active']}}]
+
+[FAIL] Test simple_63
+Q: [[{'role': 'user', 'content': 'Find out how genetically similar a human and a chimp are in percentage.'}]]
+Model: {
+  "name": "genetics.calculate_similarity",
+  "arguments": {
+    "species1": "human",
+    "species2": "chimp"
+    "format": "percentage"
+  }
+}
+Reason: Invalid JSON
+Truth: [{'genetics.calculate_similarity': {'species1': ['Human', 'human'], 'species2': ['Chimp', 'chimp', 'Chimpanzee', 'chimpanzee'], 'format': ['percentage', '']}}]
+
+[FAIL] Test simple_65
+Q: [[{'role': 'user', 'content': 'Calculate the Population Density for Brazil in 2022 if the population is 213 million and the land area is 8.5 million square kilometers.'}]]
+Model: {
+  "name": "calculate_density",
+  "arguments": {
+    "country": "Brazil",
+    "year": "2022",
+    "population": 2130000000,
+    "land_area": 85000000
+  }
+}
+Reason: Mismatch. Arg 'population': Model '2130000000' not in [213000000]
+Truth: [{'calculate_density': {'country': ['Brazil'], 'year': ['2022'], 'population': [213000000], 'land_area': [8500000]}}]
+
+[FAIL] Test simple_69
+Q: [[{'role': 'user', 'content': 'Find out the population and species of turtles in Mississippi river in 2020.'}]]
+Model: {
+  "name": "ecology.get_turtle_population",
+  "arguments": {
+    "location": "Mississippi River",
+    "year": 2020,
+    "species": true
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'Mississippi River' not in ['Mississippi river']
+Truth: [{'ecology.get_turtle_population': {'location': ['Mississippi river'], 'year': [2020], 'species': [True]}}]
+
+[FAIL] Test simple_76
+Q: [[{'role': 'user', 'content': 'Get me the predictions of the evolutionary rate for Homo Sapiens for next 50 years using Darwin model'}]]
+Model: {
+  "name": "prediction.evolution",
+  "arguments": {
+    "species": "Homo sapiens",
+    "years": 50
+  }
+}
+Reason: Mismatch. Arg 'model': Model 'None' not in ['Darwin']
+Truth: [{'prediction.evolution': {'species': ['Homo Sapiens', 'homo sapiens', 'Homo sapiens'], 'years': [50], 'model': ['Darwin']}}]
+
+[FAIL] Test simple_77
+Q: [[{'role': 'user', 'content': 'Find a nearby restaurant that serves vegan food in Los Angeles.'}]]
+Model: {
+  "name": "restaurant.find_nearby",
+  "arguments": {
+    "location": "Los Angeles",
+    "dietary_preference": "Vegan"
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'Los Angeles' not in ['Los Angeles, CA']
+Truth: [{'restaurant.find_nearby': {'location': ['Los Angeles, CA'], 'dietary_preference': [['Vegan']]}}]
+
+[FAIL] Test simple_78
+Q: [[{'role': 'user', 'content': 'Get the average temperature in Austin for the next 3 days in Celsius.'}]]
+Model: {
+  "name": "get_average_temperature",
+  "arguments": {
+    "location": "Austin",
+    "days": 3,
+    "temp_unit": "Celsius"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['average_temperature'], got 'get_average_temperature'
+Truth: [{'average_temperature': {'location': ['Austin'], 'days': [3], 'temp_unit': ['Celsius']}}]
+
+[FAIL] Test simple_80
+Q: [[{'role': 'user', 'content': 'I want to find 5 restaurants nearby my location, Manhattan, offering Thai food and a vegan menu.'}]]
+Model: {
+  "name": "find_restaurants",
+  "arguments": {
+    "location": "Manhattan",
+    "food_type": "Thai",
+    "number": 5,
+    "dietary_requirements": "vegan"
+  }
+}
+Reason: Mismatch. Arg 'dietary_requirements': Model 'vegan' not in [['vegan'], ['Vegan']]
+Truth: [{'find_restaurants': {'location': ['Manhattan, New York City', 'Manhattan', 'Manhattan, New York', 'Manhattan, NY', 'Manhattan, NYC'], 'food_type': ['Thai'], 'number': [5], 'dietary_requirements': [['vegan'], ['Vegan']]}}]
+
+[FAIL] Test simple_83
+Q: [[{'role': 'user', 'content': 'Calculate the distance between two GPS coordinates (33.4484 N, 112.0740 W) and (34.0522 N, 118.2437 W) in miles.'}]]
+Model: {
+  "name": "calculate_distance",
+  "arguments": {
+    "coord1": (33.4484, 112.0740),
+    "coord2": (34.0522, 118.2437),
+    "unit": "miles"
+  }
+}
+Reason: Invalid JSON
+Truth: [{'calculate_distance': {'coord1': [[33.4484, -112.074]], 'coord2': [[34.0522, -118.2437]], 'unit': ['miles']}}]
+
+[FAIL] Test simple_84
+Q: [[{'role': 'user', 'content': 'Calculate the Body Mass Index (BMI) of a person with a weight of 85 kilograms and height of 180 cm.'}]]
+Model: {
+  "name": "calculate_bmi",
+  "arguments": {
+    "weight": 85,
+    "height": 180,
+    "unit": "inches"
+  }
+}
+Reason: Mismatch. Arg 'unit': Model 'inches' not in ['metric', '']
+Truth: [{'calculate_bmi': {'weight': [85], 'height': [180], 'unit': ['metric', '']}}]
+
+[FAIL] Test simple_89
+Q: [[{'role': 'user', 'content': "Fetch all records for students studying Science in 'Bluebird High School' from the StudentDB."}]]
+Model: {
+  "name": "db_fetch_records",
+  "arguments": {
+    "database_name": "StudentDB",
+    "table_name": "students",
+    "conditions": {
+      "department": "Science",
+      "school": "Bluebird High School"
+    },
+    "fetch_limit": 0
+  }
+}
+Reason: Mismatch. Arg 'conditions': Model '{'department': 'Science', 'school': 'Bluebird High School'}' not in [{'department': ['Science'], 'school': ['Bluebird High School', 'Bluebird HS']}]
+Truth: [{'db_fetch_records': {'database_name': ['StudentDB'], 'table_name': ['students'], 'conditions': [{'department': ['Science'], 'school': ['Bluebird High School', 'Bluebird HS']}], 'fetch_limit': ['', 0]}}]
+
+[FAIL] Test simple_90
+Q: [[{'role': 'user', 'content': "Retrieve Personal Info and Job History data of a specific employee whose ID is 345 in company 'ABC Ltd.'"}]]
+Model: {
+  "name": "employee.fetch_data",
+  "arguments": {
+    "company_name": "ABC Ltd",
+    "employee_id": 345
+  }
+}
+Reason: Mismatch. Arg 'company_name': Model 'ABC Ltd' not in ['ABC Ltd.']
+Truth: [{'employee.fetch_data': {'company_name': ['ABC Ltd.'], 'employee_id': [345], 'data_field': [['Personal Info', 'Job History']]}}]
+
+[FAIL] Test simple_91
+Q: [[{'role': 'user', 'content': 'Get the highest rated sushi restaurant in Boston, that opens on Sundays.'}]]
+Model: {
+  "name": "get_restaurant",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "cuisine": "sushi",
+      "location": "Boston",
+      "condition": "sushi opens on Sundays"
+    },
+    "required": [
+      "cuisine",
+      "location",
+      "condition"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_restaurant': {'cuisine': ['sushi'], 'location': ['Boston'], 'condition': ['open on Sundays', 'opens on Sundays']}}]
+
+[FAIL] Test simple_93
+Q: [[{'role': 'user', 'content': 'Fetch me the list of IMAX movie releases in theaters near LA for the next week.'}]]
+Model: {
+  "name": "get_theater_movie_releases",
+  "arguments": {
+    "location": "LA",
+    "timeframe": 7
+  }
+}
+Reason: Mismatch. Arg 'format': Model 'None' not in ['IMAX']
+Truth: [{'get_theater_movie_releases': {'location': ['LA'], 'timeframe': [7], 'format': ['IMAX']}}]
+
+[FAIL] Test simple_94
+Q: [[{'role': 'user', 'content': "Update my customer information with user id 43523 'name':'John Doe', 'email':'johndoe@email.com' in the database."}]]
+Model: {
+  "name": "update_user_info",
+  "arguments": {
+    "user_id": 43523,
+    "update_info": {
+      "name": "John Doe",
+      "email": "johndoe@email.com"
+    },
+    "database": "CustomerInfo"
+  }
+}
+Reason: Mismatch. Arg 'update_info': Model '{'name': 'John Doe', 'email': 'johndoe@email.com'}' not in [{'name': ['John Doe'], 'email': ['johndoe@email.com']}]
+Truth: [{'update_user_info': {'user_id': [43523], 'update_info': [{'name': ['John Doe'], 'email': ['johndoe@email.com']}], 'database': ['CustomerInfo', '']}}]
+
+[FAIL] Test simple_96
+Q: [[{'role': 'user', 'content': "Find records in database in user table where age is greater than 25 and job is 'engineer'."}]]
+Model: {
+  "name": "database.query",
+  "arguments": {
+    "table": "users",
+    "conditions": [
+      {
+        "field": "age",
+        "operation": "gt",
+        "value": 25
+      },
+      {
+        "field": "job",
+        "operation": "eq",
+        "value": "engineer"
+      }
+    ]
+  }
+}
+Reason: Mismatch. Arg 'table': Model 'users' not in ['user']
+Truth: [{'database.query': {'table': ['user'], 'conditions': [[{'field': ['age'], 'operation': ['>'], 'value': ['25']}, {'field': ['job'], 'operation': ['='], 'value': ['engineer']}]]}}]
+
+[FAIL] Test simple_99
+Q: [[{'role': 'user', 'content': 'Plot a sine wave from 0 to 2 pi with a frequency of 5 Hz.'}]]
+Model: {
+  "name": "plot_sine_wave",
+  "arguments": {
+    "start_range": 0,
+    "end_range": 2 * M_PI,
+    "frequency": 5,
+    "amplitude": 1,
+    "phase_shift": 0
+  }
+}
+Reason: Invalid JSON
+Truth: [{'plot_sine_wave': {'start_range': [0.0], 'end_range': [6.2832], 'frequency': [5], 'amplitude': [1, ''], 'phase_shift': [0, '']}}]
+
+[FAIL] Test simple_101
+Q: [[{'role': 'user', 'content': 'Calculate the speed of an object in km/h if it traveled 450 meters in 20 seconds.'}]]
+Model: {
+  "name": "calculate_speed",
+  "arguments": {
+    "distance": 450,
+    "time": 20
+  }
+}
+Reason: Mismatch. Arg 'to_unit': Model 'None' not in ['km/h']
+Truth: [{'calculate_speed': {'distance': [450], 'time': [20], 'to_unit': ['km/h']}}]
+
+[FAIL] Test simple_103
+Q: [[{'role': 'user', 'content': 'Calculate the area under the curve y=3x^2 + 2x - 4, between x = -1 and x = 2.'}]]
+Model: {
+  "name": "mathematics.calculate_area_under_curve",
+  "arguments": {
+    "type": "array",
+    "items": {
+      "type": "float"
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "float"
+      },
+      "description": "A list of two numbers specifying the lower and upper limit for the integration interval."
+    }
+  }
+}
+Reason: Mismatch. Arg 'polynomial': Model 'None' not in [[3.0, 2.0, -4.0]]
+Truth: [{'mathematics.calculate_area_under_curve': {'polynomial': [[3.0, 2.0, -4.0]], 'limits': [[-1.0, 2.0]]}}]
+
+[FAIL] Test simple_104
+Q: [[{'role': 'user', 'content': 'Calculate the area of a triangle with base 6 and height 10.'}]]
+Model: {
+  "name": "geometry.area_triangle",
+  "arguments": {
+    "base": 6,
+    "height": 10,
+    "unit": "inches"
+  }
+}
+Reason: Mismatch. Arg 'unit': Model 'inches' not in ['', 'square meters']
+Truth: [{'geometry.area_triangle': {'base': [6], 'height': [10], 'unit': ['', 'square meters']}}]
+
+[FAIL] Test simple_106
+Q: [[{'role': 'user', 'content': 'Train a random forest classifier on dataset your_dataset_name with maximum depth of trees as 5, and number of estimators as 100.'}]]
+Model: {
+  "name": "train_random_forest_classifier",
+  "arguments": {
+    "type": "string",
+    "description": "The dataset to train the classifier on.",
+    "required": [
+      "dataset",
+      "max_depth",
+      "n_estimators"
+    ]
+  }
+}
+Reason: Mismatch. Arg 'dataset': Model 'None' not in ['your_dataset_name']
+Truth: [{'train_random_forest_classifier': {'dataset': ['your_dataset_name'], 'max_depth': [5], 'n_estimators': [100]}}]
+
+[FAIL] Test simple_108
+Q: [[{'role': 'user', 'content': "Run a linear regression model with predictor variables 'Age', 'Income' and 'Education' and a target variable 'Purchase_Amount'. Also apply standardization."}]]
+Model: {
+  "name": "run_linear_regression",
+  "arguments": {
+    "predictors": ["Age", "Income", "Education"],
+    "target": "Purchase_Amount"
+  },
+  "standardize": false
+}
+Reason: Mismatch. Arg 'standardize': Model 'None' not in [True]
+Truth: [{'run_linear_regression': {'predictors': [['Age', 'Income', 'Education']], 'target': ['Purchase_Amount'], 'standardize': [True]}}]
+
+[FAIL] Test simple_109
+Q: [[{'role': 'user', 'content': 'Generate a random forest model with 100 trees and a depth of 5 on the provided data my_data.'}]]
+Model: {
+  "name": "random_forest.train",
+  "arguments": {
+    "n_estimators": 100,
+    "max_depth": 5,
+    "data": my_data
+  }
+}
+Reason: Invalid JSON
+Truth: [{'random_forest.train': {'n_estimators': [100], 'max_depth': [5], 'data': ['my_data']}}]
+
+[FAIL] Test simple_113
+Q: [[{'role': 'user', 'content': "What's the probability of rolling a six on a six-sided die twice in a row?"}]]
+Model: {
+  "name": "probability.dice_roll",
+  "arguments": {
+    "desired_number": 2,
+    "number_of_rolls": 2,
+    "die_sides": 6
+  }
+}
+Reason: Mismatch. Arg 'desired_number': Model '2' not in [6]
+Truth: [{'probability.dice_roll': {'desired_number': [6], 'number_of_rolls': [2], 'die_sides': [6, '']}}]
+
+[FAIL] Test simple_117
+Q: [[{'role': 'user', 'content': 'What are the odds of pulling a heart suit from a well-shuffled standard deck of 52 cards? Format it as ratio.'}]]
+Model: {
+  "name": "probability_of_event",
+  "arguments": {
+    "success_outcomes": 4,
+    "total_outcomes": 52
+  },
+  "description": "Calculates the probability of drawing a heart suit from a well-shuffled standard deck of 52 cards."
+}
+Reason: Mismatch. Arg 'success_outcomes': Model '4' not in [13]
+Truth: [{'probability_of_event': {'success_outcomes': [13], 'total_outcomes': [52], 'format_as_ratio': [True]}}]
+
+[FAIL] Test simple_120
+Q: [[{'role': 'user', 'content': 'Run a two sample T-test to compare the average of Group A [3, 4, 5, 6, 4] and Group B [7, 8, 9, 8, 7] assuming equal variance.'}]]
+Model: {
+  "name": "run_two_sample_ttest",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "group1": [3, 4, 5, 6, 4],
+      "group2": [7, 8, 9, 8, 7],
+      "equal_variance": true
+    },
+    "required": ["group1", "group2"]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'run_two_sample_ttest': {'group1': [[3, 4, 5, 6, 4]], 'group2': [[7, 8, 9, 8, 7]], 'equal_variance': [True]}}]
+
+[FAIL] Test simple_123
+Q: [[{'role': 'user', 'content': 'Perform a two-sample t-test to determine if there is a significant difference between the mean of group1 (e.g., 12.4, 15.6, 11.2, 18.9) and group2 (e.g., 10.5, 9.8, 15.2, 13.8) at the significance level 0.05.'}]]
+Model: {
+  "name": "two_sample_t_test",
+  "arguments": {
+    "group1": [12.4, 15.6, 11.2, 18.9],
+    "group2": [10.5, 9.8, 15.2, 13.8]
+  },
+  "description": "Perform a two-sample t-test to determine if there is a significant difference between the means of two independent samples."
+}
+Reason: Wrong Function Name. Expected one of ['hypothesis_testing.two_sample_t_test'], got 'two_sample_t_test'
+Truth: [{'hypothesis_testing.two_sample_t_test': {'group1': [[12.4, 15.6, 11.2, 18.9]], 'group2': [[10.5, 9.8, 15.2, 13.8]], 'alpha': [0.05, '']}}]
+
+[FAIL] Test simple_128
+Q: [[{'role': 'user', 'content': "What's the quarterly dividend per share of a company with 100 million outstanding shares and total dividend payout of 50 million USD?"}]]
+Model: {
+  "name": "finance.calculate_quarterly_dividend_per_share",
+  "arguments": {
+    "total_payout": 50,
+    "outstanding_shares": 100_000_000
+  }
+}
+Reason: Invalid JSON
+Truth: [{'finance.calculate_quarterly_dividend_per_share': {'total_payout': [50000000], 'outstanding_shares': [100000000]}}]
+
+[FAIL] Test simple_132
+Q: [[{'role': 'user', 'content': "Calculate the company's return on equity given its net income of $2,000,000, shareholder's equity of $10,000,000, and dividends paid of $200,000."}]]
+Model: {
+  "name": "calculate_return_on_equity",
+  "arguments": {
+    "net_income": 2000000,
+    "shareholder_equity": 10000000
+  }
+}
+Reason: Mismatch. Arg 'dividends_paid': Model 'None' not in [200000]
+Truth: [{'calculate_return_on_equity': {'net_income': [2000000], 'shareholder_equity': [10000000], 'dividends_paid': [200000]}}]
+
+[FAIL] Test simple_136
+Q: [[{'role': 'user', 'content': 'Find the compound interest for an investment of $10000 with an annual interest rate of 5% compounded monthly for 5 years.'}]]
+Model: {
+  "name": "compound_interest",
+  "arguments": {
+    "principal": 10000,
+    "annual_rate": 0.05,
+    "compounding_freq": "monthly",
+    "time_in_years": 5
+  }
+}
+Reason: Mismatch. Arg 'annual_rate': Model '0.05' not in [5.0]
+Truth: [{'compound_interest': {'principal': [10000], 'annual_rate': [5.0], 'compounding_freq': ['monthly'], 'time_in_years': [5]}}]
+
+[FAIL] Test simple_147
+Q: [[{'role': 'user', 'content': 'Retrieve stock prices of Microsoft and Google for the last 2 weeks.'}]]
+Model: {
+  "name": "get_stock_prices",
+  "arguments": {
+    "companies": ["MSFT", "GOOG"],
+    "duration": "2 weeks"
+  }
+}
+Reason: Mismatch. Arg 'companies': Model '['MSFT', 'GOOG']' not in [['Microsoft', 'Google']]
+Truth: [{'get_stock_prices': {'companies': [['Microsoft', 'Google']], 'duration': ['2 weeks']}}]
+
+[FAIL] Test simple_151
+Q: [[{'role': 'user', 'content': 'Find the highest grossing bank in the U.S for year 2020.'}]]
+Model: {
+  "name": "highest_grossing_banks",
+  "arguments": {
+    "country": "United States",
+    "year": 2020,
+    "top_n": 5
+  }
+}
+Reason: Mismatch. Arg 'top_n': Model '5' not in [1]
+Truth: [{'highest_grossing_banks': {'country': ['U.S', 'United States', 'USA', 'U.S.'], 'year': [2020], 'top_n': [1]}}]
+
+[FAIL] Test simple_157
+Q: [[{'role': 'user', 'content': 'Find out if an individual John Doe with a birthday 01-01-1980 has any prior felony convictions in California.'}]]
+Model: {
+  "name": "criminal_history.check_felonies",
+  "arguments": {
+    "full_name": "John Doe",
+    "birth_date": "01-01-1980"
+  }
+}
+Reason: Mismatch. Arg 'state': Model 'None' not in ['California', 'CA']
+Truth: [{'criminal_history.check_felonies': {'full_name': ['John Doe'], 'birth_date': ['01-01-1980'], 'state': ['California', 'CA']}}]
+
+[FAIL] Test simple_158
+Q: [[{'role': 'user', 'content': 'Find the information of criminal cases of Mr. X in New York between 2012 and 2015.'}]]
+Model: {
+  "name": "get_criminal_records",
+  "arguments": {
+    "name": "X",
+    "location": "New York",
+    "from_year": 2012,
+    "to_year": 2015
+  }
+}
+Reason: Mismatch. Arg 'name': Model 'X' not in ['Mr. X']
+Truth: [{'get_criminal_records': {'name': ['Mr. X'], 'location': ['New York, NY'], 'from_year': [2012], 'to_year': [2015]}}]
+
+[FAIL] Test simple_159
+Q: [[{'role': 'user', 'content': 'Give me the details of Criminal Law Amendment Act of 2013.'}]]
+Model: {
+  "name": "get_criminal_law_amendment_details",
+  "arguments": {
+    "act_name": "Criminal Law Amendment Act of 2013",
+    "amendment_year": 2013
+  }
+}
+Reason: Wrong Function Name. Expected one of ['get_act_details'], got 'get_criminal_law_amendment_details'
+Truth: [{'get_act_details': {'act_name': ['Criminal Law Amendment Act', 'Criminal Law Amendment'], 'amendment_year': [2013]}}]
+
+[FAIL] Test simple_160
+Q: [[{'role': 'user', 'content': 'Who was the victim in the case docket numbered 2022/AL2562 in California?'}]]
+Model: {
+  "name": "get_case_info",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "docket": "2022/AL2562",
+      "court": "California",
+      "info_type": "victim"
+    },
+    "required": [
+      "docket",
+      "court",
+      "info_type"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_case_info': {'docket': ['2022/AL2562'], 'court': ['California', 'CA'], 'info_type': ['victim']}}]
+
+[FAIL] Test simple_162
+Q: [[{'role': 'user', 'content': 'Generate a customized law contract between John and Alice for rental agreement in California.'}]]
+Model: {
+  "name": "get_law_contract",
+  "arguments": {
+    "parties": ["John", "Alice"],
+    "contract_type": "rental",
+    "location": "California"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['generate_law_contract'], got 'get_law_contract'
+Truth: [{'generate_law_contract': {'parties': [['John', 'Alice'], ['John', 'Alice']], 'contract_type': ['Rental Agreement', 'rental agreement'], 'location': ['California', 'CA']}}]
+
+[FAIL] Test simple_163
+Q: [[{'role': 'user', 'content': 'Provide me with the property records of my house located at 123 main street, with parcel number 1234567890 in Santa Clara county. Include owners information in the response.'}]]
+Model: {
+  "name": "get_property_records",
+  "arguments": {
+    "address": "123 Main Street",
+    "parcel_number": "1234567890",
+    "county": "Santa Clara County"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['property_records.get'], got 'get_property_records'
+Truth: [{'property_records.get': {'address': ['123 main street'], 'parcel_number': ['1234567890'], 'county': ['Santa Clara'], 'include_owner': [True]}}]
+
+[FAIL] Test simple_165
+Q: [[{'role': 'user', 'content': 'Retrieve cases from 2020 about theft crimes in Los Angeles, California'}]]
+Model: {
+  "name": "civil_cases.retrieve",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "year": 2020,
+      "crime_type": "theft",
+      "location": "Los Angeles"
+    },
+    "required": [
+      "year",
+      "crime_type",
+      "location"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'civil_cases.retrieve': {'year': [2020], 'crime_type': ['theft'], 'location': ['Los Angeles', 'Los Angeles, California']}}]
+
+[FAIL] Test simple_166
+Q: [[{'role': 'user', 'content': 'Find a lawyer specializing in divorce cases and charge fee less than 400 dollars per hour in Chicago.'}]]
+Model: {
+  "name": "lawyer.find_nearby",
+  "arguments": {
+    "city": "Chicago",
+    "specialty": "Divorce",
+    "fee": 300
+  }
+}
+Reason: Mismatch. Arg 'city': Model 'Chicago' not in ['Chicago, IL.', 'Chicago, IL']
+Truth: [{'lawyer.find_nearby': {'city': ['Chicago, IL.', 'Chicago, IL'], 'specialty': [['Divorce']], 'fee': [400]}}]
+
+[FAIL] Test simple_168
+Q: [[{'role': 'user', 'content': "Search for ongoing lawsuits related to the company 'Google' filed after January 1, 2021 in California."}]]
+Model: {
+  "name": "lawsuit_search",
+  "arguments": {
+    "company": "Google",
+    "start_date": "2021-01-01",
+    "location": "California"
+  }
+}
+Reason: Mismatch. Arg 'start_date': Model '2021-01-01' not in ['01-01-2021', 'January 1, 2021']
+Truth: [{'lawsuit_search': {'company': ['Google', 'GOOG'], 'start_date': ['01-01-2021', 'January 1, 2021'], 'location': ['California'], 'status': ['ongoing', '']}}]
+
+[FAIL] Test simple_172
+Q: [[{'role': 'user', 'content': "How to obtain the detailed case information of the 'R vs Adams' legal case?"}]]
+Model: {
+  "name": "legal_case.fetch",
+  "arguments": {
+    "case_id": "RvsAdams",
+    "details": true
+  }
+}
+Reason: Mismatch. Arg 'case_id': Model 'RvsAdams' not in ['R vs Adams']
+Truth: [{'legal_case.fetch': {'case_id': ['R vs Adams'], 'details': [True]}}]
+
+[FAIL] Test simple_173
+Q: [[{'role': 'user', 'content': 'Find state law cases related to land disputes in the past 5 years from 2015 to 2021 in New York.'}]]
+Model: {
+  "name": "law_case_search",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "topic": "land disputes",
+      "year_range": [2015, 2021],
+      "location": "New York"
+    },
+    "required": [
+      "topic",
+      "year_range",
+      "location"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'law_case_search': {'topic': ['land disputes'], 'year_range': [[2015, 2021]], 'location': ['New York'], 'judicial_system': ['state']}}]
+
+[FAIL] Test simple_176
+Q: [[{'role': 'user', 'content': "Find details of patent lawsuits involving the company 'Apple Inc.' from the year 2010."}]]
+Model: {
+  "name": "lawsuit_details.find",
+  "arguments": {
+    "company_name": "Apple Inc.",
+    "year": 2010,
+    "case_type": "patent"
+  }
+}
+Reason: Mismatch. Arg 'case_type': Model 'patent' not in ['Patent', 'IPR']
+Truth: [{'lawsuit_details.find': {'company_name': ['Apple Inc.'], 'year': [2010], 'case_type': ['Patent', 'IPR']}}]
+
+[FAIL] Test simple_181
+Q: [[{'role': 'user', 'content': "Get details of a lawsuit with case number '123456-ABC' filed in Los Angeles court with verdict"}]]
+Model: {
+  "name": "get_lawsuit_details",
+  "arguments": {
+    "case_number": "123456-ABC",
+    "court_location": "Los Angeles"
+    "with_verdict": false
+  }
+}
+Reason: Invalid JSON
+Truth: [{'get_lawsuit_details': {'case_number': ['123456-ABC'], 'court_location': ['Los Angeles'], 'with_verdict': [True]}}]
+
+[FAIL] Test simple_182
+Q: [[{'role': 'user', 'content': 'Retrieve all the lawsuit details for case number XYZ123.'}]]
+Model: {
+  "name": "lawsuit_info",
+  "arguments": {
+    "case_number": "XYZ123",
+    "year": 2023,
+    "location": "London"
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'London' not in ['', 'all']
+Truth: [{'lawsuit_info': {'case_number': ['XYZ123'], 'year': ['', 2023], 'location': ['', 'all']}}]
+
+[FAIL] Test simple_185
+Q: [[{'role': 'user', 'content': 'What will be the weather in New York in the next 72 hours including the precipitation?'}]]
+Model: {
+  "name": "get_weather_forecast",
+  "arguments": {
+    "location": "New York",
+    "duration": 72,
+    "include_precipitation": false
+  }
+}
+Reason: Wrong Function Name. Expected one of ['detailed_weather_forecast'], got 'get_weather_forecast'
+Truth: [{'detailed_weather_forecast': {'location': ['New York', 'New York, USA'], 'duration': [72], 'include_precipitation': [True]}}]
+
+[FAIL] Test simple_188
+Q: [[{'role': 'user', 'content': 'What is the humidity level in Miami, Florida in the upcoming 7 days?'}]]
+Model: {
+  "name": "weather.humidity_forecast",
+  "arguments": {
+    "location": "Miami",
+    "days": 7,
+    "min_humidity": 50
+  }
+}
+Reason: Mismatch. Arg 'min_humidity': Model '50' not in ['', 0]
+Truth: [{'weather.humidity_forecast': {'location': ['Miami', 'Miami, Florida'], 'days': [7], 'min_humidity': ['', 0]}}]
+
+[FAIL] Test simple_189
+Q: [[{'role': 'user', 'content': 'Get weather information for New York, USA for the next 3 days with details.'}]]
+Model: {
+  "name": "weather_forecast_detailed",
+  "arguments": {
+    "location": "New York",
+    "days": 3,
+    "details": false
+  }
+}
+Reason: Mismatch. Arg 'details': Model 'False' not in [True]
+Truth: [{'weather_forecast_detailed': {'location': ['New York', 'New York, USA'], 'days': [3], 'details': [True]}}]
+
+[FAIL] Test simple_190
+Q: [[{'role': 'user', 'content': "What's the elevation and area of Yellowstone National Park?"}]]
+Model: {
+  "name": "park_information",
+  "arguments": {
+    "park_name": "Yellowstone National Park",
+    "information": [
+      "Elevation: 8,848 meters above sea level",
+      "Area: 1,208,000 square kilometers"
+    ]
+  }
+}
+Reason: Mismatch. Arg 'information': Model '['Elevation: 8,848 meters above sea level', 'Area: 1,208,000 square kilometers']' not in [['Elevation', 'Area'], ['Area', 'Elevation']]
+Truth: [{'park_information': {'park_name': ['Yellowstone', 'Yellowstone National Park'], 'information': [['Elevation', 'Area'], ['Area', 'Elevation']]}}]
+
+[FAIL] Test simple_193
+Q: [[{'role': 'user', 'content': 'Find the best local nurseries in Toronto with a good variety of annual plants.'}]]
+Model: {
+  "name": "local_nursery.find",
+  "arguments": {
+    "location": "Toronto",
+    "plant_types": ["Annual", "Perennial", "Shrub", "Tree", "Herbs", "Fruits"]
+  }
+}
+Reason: Mismatch. Arg 'plant_types': Model '['Annual', 'Perennial', 'Shrub', 'Tree', 'Herbs', 'Fruits']' not in [['Annual']]
+Truth: [{'local_nursery.find': {'location': ['Toronto'], 'plant_types': [['Annual']]}}]
+
+[FAIL] Test simple_196
+Q: [[{'role': 'user', 'content': 'What is the air quality index in London 2022/08/16?'}]]
+Model: {
+  "name": "air_quality",
+  "arguments": {
+    "location": "London",
+    "date": "2022-08-16"
+  }
+}
+Reason: Mismatch. Arg 'date': Model '2022-08-16' not in ['08-16-2022']
+Truth: [{'air_quality': {'location': ['London'], 'date': ['08-16-2022']}}]
+
+[FAIL] Test simple_197
+Q: [[{'role': 'user', 'content': 'Find the air quality index in San Diego at 12pm.'}]]
+Model: {
+  "name": "get_air_quality_index",
+  "arguments": {
+    "location": "San Diego",
+    "time": "12:00 PM"
+  }
+}
+Reason: Mismatch. Arg 'time': Model '12:00 PM' not in ['12pm', '12:00']
+Truth: [{'get_air_quality_index': {'location': ['San Diego'], 'time': ['12pm', '12:00']}}]
+
+[FAIL] Test simple_201
+Q: [[{'role': 'user', 'content': 'Estimate the population of pandas in the wild in China.'}]]
+Model: {
+  "name": "estimate_population",
+  "arguments": {
+    "species": "pandas",
+    "country": "China",
+    "year": 2023
+  }
+}
+Reason: Mismatch. Arg 'year': Model '2023' not in ['', 2024]
+Truth: [{'estimate_population': {'species': ['panda', 'pandas'], 'country': ['China', 'CN'], 'year': ['', 2024]}}]
+
+[FAIL] Test simple_202
+Q: [[{'role': 'user', 'content': 'How many greenhouse gas emissions would I save if I switched to renewable energy sources for 3 months in California?'}]]
+Model: {
+  "name": "calculate_emission_savings",
+  "arguments": {
+    "energy_type": "electricity",
+    "usage_duration": 3,
+    "region": "California"
+  }
+}
+Reason: Mismatch. Arg 'energy_type': Model 'electricity' not in ['renewable']
+Truth: [{'calculate_emission_savings': {'energy_type': ['renewable'], 'usage_duration': [3], 'region': ['California', 'CA']}}]
+
+[FAIL] Test simple_203
+Q: [[{'role': 'user', 'content': 'Can you find me the latest information about air quality index and pollution data for Chicago?'}]]
+Model: {
+  "name": "get_air_quality",
+  "arguments": {
+    "location": "Chicago",
+    "detail": false
+  }
+}
+Reason: Mismatch. Arg 'detail': Model 'False' not in [True]
+Truth: [{'get_air_quality': {'location': ['Chicago'], 'detail': [True]}}]
+
+[FAIL] Test simple_205
+Q: [[{'role': 'user', 'content': 'Find out the current traffic situation from Boston driving to New York.'}]]
+Model: {
+  "name": "get_traffic_info",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "start_location": "Boston",
+      "end_location": "New York",
+      "mode": "driving"
+    },
+    "required": [
+      "start_location",
+      "end_location"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_traffic_info': {'start_location': ['Boston'], 'end_location': ['New York', 'NYC'], 'mode': ['driving', '']}}]
+
+[FAIL] Test simple_206
+Q: [[{'role': 'user', 'content': 'Find the nearest park with a tennis court in London.'}]]
+Model: {
+  "name": "parks.find_nearby",
+  "arguments": {
+    "location": "London",
+    "amenities": ["Tennis Court", "Picnic Area", "Playground", "Running Track"]
+  }
+}
+Reason: Mismatch. Arg 'amenities': Model '['Tennis Court', 'Picnic Area', 'Playground', 'Running Track']' not in [['Tennis Court']]
+Truth: [{'parks.find_nearby': {'location': ['London', 'London, UK'], 'amenities': [['Tennis Court']]}}]
+
+[FAIL] Test simple_208
+Q: [[{'role': 'user', 'content': 'Get me the directions from New York to Los Angeles avoiding highways and toll roads.'}]]
+Model: {
+  "name": "map_service.get_directions",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "start": "New York",
+      "end": "Los Angeles",
+      "avoid": ["highways", "ferries"]
+    },
+    "required": [
+      "start",
+      "end"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'map_service.get_directions': {'start': ['New York', 'NYC'], 'end': ['Los Angeles', 'LA'], 'avoid': [['highways', 'tolls'], ['tolls', 'highways']]}}]
+
+[FAIL] Test simple_209
+Q: [[{'role': 'user', 'content': 'Locate the nearest public library in Boston, Massachusetts with English fiction section and free Wi-Fi.'}]]
+Model: {
+  "name": "public_library.find_nearby",
+  "arguments": {
+    "location": "Boston, MA",
+    "facilities": [
+      "Wi-Fi",
+      "Reading Room",
+      "Fiction",
+      "Children Section",
+      "Cafe"
+    ]
+  }
+}
+Reason: Mismatch. Arg 'facilities': Model '['Wi-Fi', 'Reading Room', 'Fiction', 'Children Section', 'Cafe']' not in [['Fiction', 'Wi-Fi'], ['Wi-Fi', 'Fiction']]
+Truth: [{'public_library.find_nearby': {'location': ['Boston, MA', 'Boston, Massachusetts'], 'facilities': [['Fiction', 'Wi-Fi'], ['Wi-Fi', 'Fiction']]}}]
+
+[FAIL] Test simple_210
+Q: [[{'role': 'user', 'content': 'Get 5 latest news on Bitcoin in US'}]]
+Model: {
+  "name": "get_news",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "topic": "Bitcoin",
+      "quantity": 5,
+      "region": "US"
+    },
+    "required": [
+      "topic",
+      "quantity"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_news': {'topic': ['Bitcoin'], 'quantity': [5], 'region': ['US', '']}}]
+
+[FAIL] Test simple_213
+Q: [[{'role': 'user', 'content': 'Book a direct flight from San Francisco to London for 2022-04-27 afternoon'}]]
+Model: {
+  "name": "flight.book",
+  "arguments": {
+    "departure_location": "San Francisco",
+    "destination_location": "London",
+    "date": "2022-04-27",
+    "time": "morning",
+    "direct_flight": false
+  }
+}
+Reason: Mismatch. Arg 'time': Model 'morning' not in ['afternoon', '']
+Truth: [{'flight.book': {'departure_location': ['San Francisco', 'SF'], 'destination_location': ['London'], 'date': ['2022-04-27', '04/27/2022', 'Apr 27, 2022'], 'time': ['afternoon', ''], 'direct_flight': [True]}}]
+
+[FAIL] Test simple_215
+Q: [[{'role': 'user', 'content': "Give me a brief on movie 'Interstellar'"}]]
+Model: {
+  "name": "movie_details.brief",
+  "arguments": {
+    "title": "Interstellar",
+    "extra_info": true
+  }
+}
+Reason: Mismatch. Arg 'extra_info': Model 'True' not in ['', False]
+Truth: [{'movie_details.brief': {'title': ['Interstellar'], 'extra_info': ['', False]}}]
+
+[FAIL] Test simple_217
+Q: [[{'role': 'user', 'content': 'Analyze my fMRI data in ~/data/myfMRI.nii from a multi-band sequence, that is smoothed at 6mm with an isotropic voxel size of 2mm.'}]]
+Model: {
+  "name": "fMRI.analyze",
+  "arguments": {
+    "data_source": "~/data/myfMRI.nii",
+    "sequence_type": "multi-band",
+    "smooth": 6
+  }
+}
+Reason: Mismatch. Arg 'voxel_size': Model 'None' not in [2]
+Truth: [{'fMRI.analyze': {'data_source': ['~/data/myfMRI.nii'], 'sequence_type': ['multi-band'], 'smooth': [6], 'voxel_size': [2]}}]
+
+[FAIL] Test simple_226
+Q: [[{'role': 'user', 'content': 'Find the compatibility score in percentage of Aries with Gemini.'}]]
+Model: {
+  "name": "get_zodiac_compatibility",
+  "arguments": {
+    "sign1": "Aries",
+    "sign2": "Gemini"
+    "scale": "percentage"
+  }
+}
+Reason: Invalid JSON
+Truth: [{'get_zodiac_compatibility': {'sign1': ['Aries'], 'sign2': ['Gemini'], 'scale': ['percentage', '']}}]
+
+[FAIL] Test simple_227
+Q: [[{'role': 'user', 'content': 'Get me strength and weakness traits for ENFJ personality type.'}]]
+Model: {
+  "name": "get_personality_traits",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "type": "dict",
+      "properties": {
+        "type": "string",
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "strengths",
+              "weaknesses"
+            ]
+          },
+          "description": "List of traits to be retrieved, default is ['strengths']."
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_personality_traits': {'type': ['ENFJ'], 'traits': [['strengths', 'weaknesses']]}}]
+
+[FAIL] Test simple_231
+Q: [[{'role': 'user', 'content': 'Provide key war events in German history from 1871 to 1945.'}]]
+Model: {
+  "name": "history.get_key_events",
+  "arguments": {
+    "country": "Germany",
+    "start_year": 1871,
+    "end_year": 1945,
+    "event_type": "War"
+  }
+}
+Reason: Mismatch. Arg 'event_type': Model 'War' not in [['War']]
+Truth: [{'history.get_key_events': {'country': ['Germany', 'DE'], 'start_year': [1871], 'end_year': [1945], 'event_type': [['War']]}}]
+
+[FAIL] Test simple_232
+Q: [[{'role': 'user', 'content': 'What was the full name king of England in 1800?'}]]
+Model: {
+  "name": "get_monarch_of_England",
+  "arguments": {
+    "location": "England",
+    "year": 1800,
+    "fullName": false
+  }
+}
+Reason: Wrong Function Name. Expected one of ['monarch.getMonarchOfYear'], got 'get_monarch_of_England'
+Truth: [{'monarch.getMonarchOfYear': {'location': ['England', 'ENG'], 'year': [1800], 'fullName': [True]}}]
+
+[FAIL] Test simple_233
+Q: [[{'role': 'user', 'content': 'When did the Treaty of Tordesillas take place? Put it in the format of YYYY.'}]]
+Model: {"name": "get_event_date", "arguments": {"event_name": "Treaty of Tordesillas"}}
+
+{
+  "name": "get_event_date",
+  "arguments": {
+    "location": "London"
+  }
+}
+Reason: Invalid JSON
+Truth: [{'european_history.get_event_date': {'event_name': ['Treaty of Tordesillas'], 'format': ['YYYY']}}]
+
+[FAIL] Test simple_235
+Q: [[{'role': 'user', 'content': 'When was the signing of the Treaty of Lisbon?'}]]
+Model: {
+  "name": "get_event_date",
+  "arguments": {
+    "event": "Treaty of Lisbon",
+    "location": "London"
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'London' not in ['', 'Lisbon', 'Lisbon, Portugal']
+Truth: [{'get_event_date': {'event': ['Treaty of Lisbon', 'Signing of the Treaty of Lisbon', 'The signing of the Treaty of Lisbon'], 'location': ['', 'Lisbon', 'Lisbon, Portugal']}}]
+
+[FAIL] Test simple_236
+Q: [[{'role': 'user', 'content': 'Get start date on the American Civil War.'}]]
+Model: {
+  "name": "get_time",
+  "arguments": {
+    "location": "America",
+    "event_name": "American Civil War",
+    "specific_info": "Start Date"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['us_history.get_event_info'], got 'get_time'
+Truth: [{'us_history.get_event_info': {'event_name': ['American Civil War', 'Civil War'], 'specific_info': ['Start Date']}}]
+
+[FAIL] Test simple_237
+Q: [[{'role': 'user', 'content': 'Get historical GDP data for United States from 1960 to 2000.'}]]
+Model: {
+  "name": "get_historical_GDP",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "country": "United States",
+      "start_year": 1960,
+      "end_year": 2000
+    },
+    "required": [
+      "country",
+      "start_year",
+      "end_year"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_historical_GDP': {'country': ['United States', 'US'], 'start_year': [1960], 'end_year': [2000]}}]
+
+[FAIL] Test simple_238
+Q: [[{'role': 'user', 'content': 'Who was the president of the United States during the American Civil War?'}]]
+Model: {
+  "name": "get_president",
+  "arguments": {
+    "event": "American Civil War",
+    "year": 1865
+  }
+}
+Reason: Wrong Function Name. Expected one of ['us_history.get_president'], got 'get_president'
+Truth: [{'us_history.get_president': {'event': ['American Civil War'], 'year': [1861, 1862, 1863, 1864, 1865]}}]
+
+[FAIL] Test simple_242
+Q: [[{'role': 'user', 'content': 'Who is the scientist that first proposed the theory of evolution?'}]]
+Model: {"name": "get_scientist_for_discovery", "arguments": {"discovery": "The theory of evolution"}}
+
+{
+  "name": "get_scientist_for_discovery",
+  "arguments": {
+    "discovery": "The theory of evolution"
+  }
+}
+Reason: Invalid JSON
+Truth: [{'get_scientist_for_discovery': {'discovery': ['Theory of Evolution', 'theory of evolution']}}]
+
+[FAIL] Test simple_243
+Q: [[{'role': 'user', 'content': 'Who discovered the neutron? Give me detail information.'}]]
+Model: {
+  "name": "get_discoverer",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "discovery": "neutron",
+      "detail": true
+    },
+    "required": [
+      "discovery",
+      "detail"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_discoverer': {'discovery': ['neutron'], 'detail': [True]}}]
+
+[FAIL] Test simple_244
+Q: [[{'role': 'user', 'content': 'What year was the law of universal gravitation published by Isaac Newton?'}]]
+Model: {
+  "name": "publication_year.find",
+  "arguments": {
+    "author": "Isaac Newton",
+    "work_title": "The Principia",
+    "location": "London"
+  }
+}
+Reason: Mismatch. Arg 'work_title': Model 'The Principia' not in ['Law of Universal Gravitation', 'Universal Law of Gravitation', 'The law of universal gravitation']
+Truth: [{'publication_year.find': {'author': ['Isaac Newton'], 'work_title': ['Law of Universal Gravitation', 'Universal Law of Gravitation', 'The law of universal gravitation'], 'location': ['', 'all']}}]
+
+[FAIL] Test simple_245
+Q: [[{'role': 'user', 'content': 'Who discovered radium?'}]]
+Model: {"name": "discoverer.get", "arguments": {"element_name": "radium", "year": 1905, "first": false}}
+Reason: Mismatch. Arg 'year': Model '1905' not in ['', 0]
+Truth: [{'discoverer.get': {'element_name': ["'radium'", '"radium"', 'radium'], 'year': ['', 0], 'first': [True, '']}}]
+
+[FAIL] Test simple_247
+Q: [[{'role': 'user', 'content': "What was Albert Einstein's contribution to science on March 17, 1915?"}]]
+Model: {
+  "name": "historical_contrib.get_contrib",
+  "arguments": {
+    "scientist": "Albert Einstein",
+    "date": "1915-03-17",
+    "category": "Physics"
+  }
+}
+Reason: Mismatch. Arg 'category': Model 'Physics' not in ['', 'all']
+Truth: [{'historical_contrib.get_contrib': {'scientist': ['Albert Einstein'], 'date': ['1915-03-17', '03/17/1915', 'Mar.17,1915'], 'category': ['', 'all']}}]
+
+[FAIL] Test simple_249
+Q: [[{'role': 'user', 'content': 'Tell me more about Christianity and its history till the 14th century'}]]
+Model: {
+  "name": "religion.history_info",
+  "arguments": {
+    "religion": "Christianity",
+    "till_century": 1400,
+    "include_people": false
+  }
+}
+Reason: Mismatch. Arg 'till_century': Model '1400' not in [14]
+Truth: [{'religion.history_info': {'religion': ['Christianity'], 'till_century': [14], 'include_people': [False, '']}}]
+
+[FAIL] Test simple_251
+Q: [[{'role': 'user', 'content': 'What is the earliest reference of Jesus Christ in history from historical record?'}]]
+Model: {
+  "name": "get_earliest_reference",
+  "arguments": {
+    "name": "Jesus Christ"
+  }
+}
+Reason: Mismatch. Arg 'source': Model 'None' not in ['historical records']
+Truth: [{'get_earliest_reference': {'name': ['Jesus Christ'], 'source': ['historical records']}}]
+
+[FAIL] Test simple_252
+Q: [[{'role': 'user', 'content': 'Find ten major historical events related to Christianity in the 16th century sort by importance.'}]]
+Model: {
+  "name": "get_religion_history",
+  "arguments": {
+    "religion": "Christianity",
+    "century": 1600,
+    "sort_by": "importance",
+    "count": 10
+  }
+}
+Reason: Mismatch. Arg 'century': Model '1600' not in [16]
+Truth: [{'get_religion_history': {'religion': ['Christianity'], 'century': [16], 'sort_by': ['importance'], 'count': [10]}}]
+
+[FAIL] Test simple_256
+Q: [[{'role': 'user', 'content': "Generate an image of a circle with a radius of 50 pixels and color 'Red'."}]]
+Model: {
+  "name": "generate_circle_image",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "radius": 50,
+      "color": "Red"
+    },
+    "required": [
+      "radius",
+      "color"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'generate_circle_image': {'radius': [50], 'color': ['Red'], 'background': ['', 'white']}}]
+
+[FAIL] Test simple_258
+Q: [[{'role': 'user', 'content': 'Mix yellow and blue colors and adjust the lightness level to 60 percent.'}]]
+Model: {
+  "name": "mix_paint_color",
+  "arguments": {
+    "color1": "yellow",
+    "color2": "blue"
+    "lightness": 60
+  }
+}
+Reason: Invalid JSON
+Truth: [{'mix_paint_color': {'color1': ['yellow'], 'color2': ['blue'], 'lightness': [60]}}]
+
+[FAIL] Test simple_260
+Q: [[{'role': 'user', 'content': "Calculate how many gallons of paint is required to paint a wall with width of 20ft and height of 12ft, assuming 1 gallon covers approximately 350 sq.ft. Don't include window area of 15 sq.ft."}]]
+Model: {
+  "name": "paint_requirement.calculate",
+  "arguments": {
+    "area": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "description": "The width of the area to be painted in feet."
+        },
+        "height": {
+          "type": "integer",
+          "description": "The height of the area to be painted in feet."
+        }
+      },
+      "required": ["width", "height"]
+    },
+    "paint_coverage": {
+      "type": "integer",
+      "description": "Coverage area per gallon of the paint in square feet."
+    },
+    "exclusion": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "The type of the exclusion e.g window, door etc."
+        },
+        "area": {
+          "type": "integer",
+          "description": "The area of the exclusion in square feet."
+        }
+      },
+      "required": ["type", "area"]
+    }
+  }
+}
+Reason: Mismatch. Arg 'area': Model '{'type': 'object', 'properties': {'width': {'type': 'integer', 'description': 'The width of the area to be painted in feet.'}, 'height': {'type': 'integer', 'description': 'The height of the area to be painted in feet.'}}, 'required': ['width', 'height']}' not in [{'width': [20], 'height': [12]}]
+Truth: [{'paint_requirement.calculate': {'area': [{'width': [20], 'height': [12]}], 'paint_coverage': [350], 'exclusion': [{'type': ['window'], 'area': [15]}]}}]
+
+[FAIL] Test simple_262
+Q: [[{'role': 'user', 'content': "Change my painting's medium to oil and change size to 12x18 with red dominant color."}]]
+Model: {
+  "name": "modify_painting",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "size": {
+        "type": "string",
+        "description": "12x18"
+      },
+      "medium": {
+        "type": "string",
+        "description": "oil"
+      },
+      "dominant_color": {
+        "type": "string",
+        "description": "red"
+      }
+    },
+    "required": [
+      "size",
+      "medium"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'modify_painting': {'size': ['12x18'], 'medium': ['oil'], 'dominant_color': ['red']}}]
+
+[FAIL] Test simple_264
+Q: [[{'role': 'user', 'content': "Find the size of the sculpture with title 'David' by Michelangelo."}]]
+Model: {
+  "name": "sculpture.get_details",
+  "arguments": {
+    "artist": "Michelangelo",
+    "title": "David",
+    "detail": "David is a sculpture by Michelangelo, known for his iconic portrayal of the biblical figure David."
+  }
+}
+Reason: Mismatch. Arg 'detail': Model 'David is a sculpture by Michelangelo, known for his iconic portrayal of the biblical figure David.' not in ['size']
+Truth: [{'sculpture.get_details': {'artist': ['Michelangelo'], 'title': ['David'], 'detail': ['size']}}]
+
+[FAIL] Test simple_267
+Q: [[{'role': 'user', 'content': 'Find the top rated modern sculpture exhibition happening in New York in the upcoming month.'}]]
+Model: {
+  "name": "find_exhibition",
+  "arguments": {
+    "location": "New York",
+    "art_form": "modern sculpture",
+    "month": "spring",
+    "user_ratings": "high"
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'New York' not in ['New York City, NY']
+Truth: [{'find_exhibition': {'location': ['New York City, NY'], 'art_form': ['sculpture', 'modern sculpture'], 'month': [''], 'user_ratings': ['high']}}]
+
+[FAIL] Test simple_273
+Q: [[{'role': 'user', 'content': 'Find out the open hours for the Louvre Museum in Paris.'}]]
+Model: {
+  "name": "museum.get_hours",
+  "arguments": {
+    "name": "location",
+    "description": "The name of the museum.",
+    "parameters": {
+      "name": "location",
+      "type": "string",
+      "description": "The name of the museum."
+    },
+    "day": {
+      "type": "string",
+      "description": "Optional: Day of the week for specific open hours. Default 'Monday'."
+    }
+  }
+}
+Reason: Mismatch. Arg 'name': Model 'location' not in ['Louvre Museum']
+Truth: [{'museum.get_hours': {'name': ['Louvre Museum'], 'location': ['Paris', 'Paris, France'], 'day': ['', 'Monday']}}]
+
+[FAIL] Test simple_274
+Q: [[{'role': 'user', 'content': 'Find information about the opening hours of the Metropolitan Museum of Art.'}]]
+Model: {
+  "name": "museum_info",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "museum_name": "Metropolitan Museum of Art",
+      "info_type": "opening_hours"
+    },
+    "required": [
+      "museum_name"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'museum_info': {'museum_name': ['Metropolitan Museum of Art', 'The Metropolitan Museum of Art', 'Met Museum'], 'info_type': ['opening_hours', '']}}]
+
+[FAIL] Test simple_276
+Q: [[{'role': 'user', 'content': 'Get the working hours of Louvre Museum in Paris.'}]]
+Model: {
+  "name": "get_time",
+  "arguments": {
+    "location": "Paris",
+    "day": "Monday"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['museum_working_hours.get'], got 'get_time'
+Truth: [{'museum_working_hours.get': {'museum': ['Louvre Museum', 'Louvre'], 'location': ['Paris', 'Paris, France'], 'day': ['', 'Monday']}}]
+
+[FAIL] Test simple_277
+Q: [[{'role': 'user', 'content': 'Find the working hours and ticket price of The British Museum for this weekend, Jun.20,2023.'}]]
+Model: {
+  "name": "museum_info",
+  "arguments": {
+    "museum": "The British Museum",
+    "date": "2023-06-20",
+    "information": "The British Museum is located in the heart of London, England. It is a world-renowned museum that houses over 8 million objects from all over the world. The museum is open from 10:00 am to 5:00 pm daily, except for public holidays. The museum also offers guided tours and special exhibitions throughout the year. The ticket price for adults is £10, and children under 12 are free. For more information, visit the museum's website at https://www.themuse.org.uk/.",
+    "default": "all"
+  }
+}
+Reason: Mismatch. Arg 'information': Model 'The British Museum is located in the heart of London, England. It is a world-renowned museum that houses over 8 million objects from all over the world. The museum is open from 10:00 am to 5:00 pm daily, except for public holidays. The museum also offers guided tours and special exhibitions throughout the year. The ticket price for adults is £10, and children under 12 are free. For more information, visit the museum's website at https://www.themuse.org.uk/.' not in [['opening_hours', 'ticket_price'], ['ticket_price', 'opening_hours']]
+Truth: [{'museum_info': {'museum': ['The British Museum'], 'date': ['2023-06-20'], 'information': [['opening_hours', 'ticket_price'], ['ticket_price', 'opening_hours']]}}]
+
+[FAIL] Test simple_278
+Q: [[{'role': 'user', 'content': 'Find me the average price and ratings of piano from Yamaha.'}]]
+Model: {
+  "name": "get_instrument_details",
+  "arguments": {
+    "instrument": "Yamaha Piano",
+    "manufacturer": "Yamaha",
+    "features": ["price", "rating"]
+  }
+}
+Reason: Mismatch. Arg 'instrument': Model 'Yamaha Piano' not in ['piano']
+Truth: [{'get_instrument_details': {'instrument': ['piano'], 'manufacturer': ['Yamaha'], 'features': [['price', 'rating']]}}]
+
+[FAIL] Test simple_279
+Q: [[{'role': 'user', 'content': "What's the retail price of a Fender American Professional II Stratocaster in Rosewood Finish?"}]]
+Model: {
+  "name": "instrument_price.get",
+  "arguments": {
+    "brand": "Fender",
+    "model": "American Professional II",
+    "finish": "Rosewood"
+  }
+}
+Reason: Mismatch. Arg 'model': Model 'American Professional II' not in ['American Professional II Stratocaster']
+Truth: [{'instrument_price.get': {'brand': ['Fender'], 'model': ['American Professional II Stratocaster'], 'finish': ['Rosewood']}}]
+
+[FAIL] Test simple_284
+Q: [[{'role': 'user', 'content': 'Get information about the pop concerts in New York for next month.'}]]
+Model: {
+  "name": "concert_info.get",
+  "arguments": {
+    "location": "New York",
+    "date": "2023-10-15",
+    "genre": "Pop"
+  }
+}
+Reason: Mismatch. Arg 'date': Model '2023-10-15' not in ['next month', '2023-06-01', '06/01/2023', 'Jun.1,2023', 'June 2023']
+Truth: [{'concert_info.get': {'location': ['New York City, NY', 'New York'], 'date': ['next month', '2023-06-01', '06/01/2023', 'Jun.1,2023', 'June 2023'], 'genre': ['Pop']}}]
+
+[FAIL] Test simple_285
+Q: [[{'role': 'user', 'content': 'Find me a Rock concert in Chicago with ticket availability under $100.'}]]
+Model: {
+  "name": "find_concert",
+  "arguments": {
+    "location": "Chicago",
+    "price": 100
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'Chicago' not in ['Chicago, Illinois', 'Chicago, IL']
+Truth: [{'find_concert': {'location': ['Chicago, Illinois', 'Chicago, IL'], 'price': [100], 'genre': ['Rock']}}]
+
+[FAIL] Test simple_293
+Q: [[{'role': 'user', 'content': 'Create a mix track using notes of C major scale and duration of each note being quarter of a second with a duration of 3 minutes.'}]]
+Model: {
+  "name": "music_composer.create_mix",
+  "arguments": {
+    "scale": "C Major",
+    "note_duration": "quarter",
+    "track_length": 3
+  }
+}
+Reason: Mismatch. Arg 'track_length': Model '3' not in [180]
+Truth: [{'music_composer.create_mix': {'scale': ['C Major'], 'note_duration': ['quarter'], 'track_length': [180]}}]
+
+[FAIL] Test simple_299
+Q: [[{'role': 'user', 'content': 'What is the musical scale associated with C sharp major?'}]]
+Model: {
+  "name": "musical_scale",
+  "arguments": {
+    "key": "C sharp major",
+    "scale_type": "major"
+  }
+}
+Reason: Mismatch. Arg 'key': Model 'C sharp major' not in ['C#', 'C sharp']
+Truth: [{'musical_scale': {'key': ['C#', 'C sharp'], 'scale_type': ['major', '']}}]
+
+[FAIL] Test simple_301
+Q: [[{'role': 'user', 'content': 'What is the third major chord in C major scale?'}]]
+Model: {
+  "name": "get_third_chord",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "key": "C",
+      "type": "string",
+      "description": "The key of the scale."
+    },
+    "required": [
+      "key"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_third_chord': {'key': ['C'], 'type': ['major', '']}}]
+
+[FAIL] Test simple_303
+Q: [[{'role': 'user', 'content': 'Get the player stats of Cristiano Ronaldo in the 2019-2020 season'}]]
+Model: {
+  "name": "soccer_stat.get_player_stats",
+  "arguments": {
+    "player_name": "Cristiano Ronaldo",
+    "season": "2019-2020",
+    "league": "Soccer League"
+  }
+}
+Reason: Mismatch. Arg 'league': Model 'Soccer League' not in ['']
+Truth: [{'soccer_stat.get_player_stats': {'player_name': ['Cristiano Ronaldo'], 'season': ['2019-2020'], 'league': ['']}}]
+
+[FAIL] Test simple_304
+Q: [[{'role': 'user', 'content': "Get point and rebound stats for player 'LeBron James' from last basketball game"}]]
+Model: {
+  "name": "player_stats.getLastGame",
+  "arguments": {
+    "player_name": "LeBron James",
+    "team": "Miami Heat",
+    "metrics": ["Points", "Rebounds", "Assists", "Blocks"]
+  }
+}
+Reason: Mismatch. Arg 'team': Model 'Miami Heat' not in ['Los Angeles Lakers', 'LAL', 'Lakers']
+Truth: [{'player_stats.getLastGame': {'player_name': ['LeBron James'], 'team': ['Los Angeles Lakers', 'LAL', 'Lakers'], 'metrics': [['Points', 'Rebounds']]}}]
+
+[FAIL] Test simple_305
+Q: [[{'role': 'user', 'content': 'Calculate the overall goal and assist of soccer player Messi in La Liga 2020-2021 season'}]]
+Model: {
+  "name": "sports_stats.get_performance",
+  "arguments": {
+    "player_name": "Messi",
+    "tournament": "La Liga 2020-2021",
+    "season": "2021-2022"
+  }
+}
+Reason: Mismatch. Arg 'tournament': Model 'La Liga 2020-2021' not in ['La Liga']
+Truth: [{'sports_stats.get_performance': {'player_name': ['Messi', 'Lionel Messi'], 'tournament': ['La Liga'], 'season': ['2020-2021'], 'performance_indicator': [['Goals Scored', 'Assists Made']]}}]
+
+[FAIL] Test simple_307
+Q: [[{'role': 'user', 'content': 'Who won the basketball game between Lakers and Clippers on Jan 28, 2021?'}]]
+Model: {
+  "name": "game_result.get_winner",
+  "arguments": {
+    "teams": ["Lakers", "Clippers"],
+    "date": "2021-01-28",
+    "venue": "Home"
+  }
+}
+Reason: Mismatch. Arg 'venue': Model 'Home' not in ['', True]
+Truth: [{'game_result.get_winner': {'teams': [['Lakers', 'Clippers'], ['Clippers', 'Lakers']], 'date': ['2021-01-28', '01/28/2021', 'Jan.28,2021'], 'venue': ['', True]}}]
+
+[FAIL] Test simple_309
+Q: [[{'role': 'user', 'content': 'Find me the record of Tom Brady in the 2020 NFL season.'}]]
+Model: {
+  "name": "nfl_data.player_record",
+  "arguments": {
+    "player_name": "Tom Brady",
+    "season_year": 2020,
+    "team": "New England Patriots"
+  }
+}
+Reason: Mismatch. Arg 'team': Model 'New England Patriots' not in ['', 'Tampa Bay Buccaneers']
+Truth: [{'nfl_data.player_record': {'player_name': ['Tom Brady'], 'season_year': [2020], 'team': ['', 'Tampa Bay Buccaneers']}}]
+
+[FAIL] Test simple_310
+Q: [[{'role': 'user', 'content': 'What are the career stats of basketball player LeBron James?'}]]
+Model: {
+  "name": "get_career_stats",
+  "arguments": {
+    "player_name": "LeBron James",
+    "team": "Miami Heat"
+  }
+}
+Reason: Mismatch. Arg 'team': Model 'Miami Heat' not in ['']
+Truth: [{'get_career_stats': {'player_name': ['LeBron James'], 'team': ['']}}]
+
+[FAIL] Test simple_311
+Q: [[{'role': 'user', 'content': 'Find me the detailed profile of basketball player Lebron James'}]]
+Model: {
+  "name": "sports_db.find_athlete",
+  "arguments": {
+    "name": "Lebron James",
+    "team": "Golden State Warriors",
+    "sport": "Basketball"
+  }
+}
+Reason: Mismatch. Arg 'team': Model 'Golden State Warriors' not in ['']
+Truth: [{'sports_db.find_athlete': {'name': ['Lebron James'], 'sport': ['Basketball'], 'team': ['']}}]
+
+[FAIL] Test simple_312
+Q: [[{'role': 'user', 'content': "What are the statistics of Ronaldo's matches in 2021?"}]]
+Model: {
+  "name": "player_statistic",
+  "arguments": {
+    "player_name": "Ronaldo",
+    "year": 2021,
+    "team_name": "Real Madrid"
+  }
+}
+Reason: Mismatch. Arg 'team_name': Model 'Real Madrid' not in ['']
+Truth: [{'player_statistic': {'player_name': ['Ronaldo', 'Cristiano Ronaldo'], 'year': [2021], 'team_name': ['']}}]
+
+[FAIL] Test simple_314
+Q: [[{'role': 'user', 'content': 'Find all the major achievements of the footballer Lionel Messi.'}]]
+Model: {
+  "name": "sports_celebrity.get_major_achievements",
+  "arguments": {
+    "celebrity_name": "Lionel Messi",
+    "sports": "Football",
+    "team": "Argentina"
+  }
+}
+Reason: Mismatch. Arg 'team': Model 'Argentina' not in ['', 'all']
+Truth: [{'sports_celebrity.get_major_achievements': {'celebrity_name': ['Lionel Messi', 'Messi'], 'sports': ['Football', 'Soccer', ''], 'team': ['', 'all']}}]
+
+[FAIL] Test simple_315
+Q: [[{'role': 'user', 'content': "Get the NBA team's ranking with the best defence in the 2021 season."}]]
+Model: {
+  "name": "get_defense_ranking",
+  "arguments": {
+    "season": 2021,
+    "top": 2
+  }
+}
+Reason: Mismatch. Arg 'top': Model '2' not in [1, '']
+Truth: [{'get_defense_ranking': {'season': [2021], 'top': [1, '']}}]
+
+[FAIL] Test simple_316
+Q: [[{'role': 'user', 'content': 'Find the current world rank of a Tennis player, Serena Williams.'}]]
+Model: {
+  "name": "get_sport_ranking",
+  "arguments": {
+    "sport": "tennis",
+    "player_name": "serena",
+    "gender": "female"
+  }
+}
+Reason: Mismatch. Arg 'sport': Model 'tennis' not in ['Tennis']
+Truth: [{'get_sport_ranking': {'sport': ['Tennis'], 'player_name': ['Serena Williams'], 'gender': ['', 'all', 'female']}}]
+
+[FAIL] Test simple_317
+Q: [[{'role': 'user', 'content': 'Find the ranking of LA Lakers in the NBA 2021 regular season.'}]]
+Model: {
+  "name": "get_team_rank",
+  "arguments": {
+    "team_name": "LA Lakers",
+    "league": "NBA 2021",
+    "season": "regular",
+    "type": "regular"
+  }
+}
+Reason: Mismatch. Arg 'league': Model 'NBA 2021' not in ['NBA']
+Truth: [{'get_team_rank': {'team_name': ['LA Lakers'], 'league': ['NBA'], 'season': ['2021'], 'type': ['regular']}}]
+
+[FAIL] Test simple_320
+Q: [[{'role': 'user', 'content': 'Fetch the basketball league standings, where Golden State Warriors stand in current 2022-2023 season with details'}]]
+Model: {
+  "name": "sports_ranking.get_team_position",
+  "arguments": {
+    "team": "Golden State Warriors",
+    "season": "2022-2023",
+    "detailed": false
+  }
+}
+Reason: Mismatch. Arg 'detailed': Model 'False' not in [True]
+Truth: [{'sports_ranking.get_team_position': {'team': ['Golden State Warriors', 'GSW'], 'season': ['2022-2023'], 'detailed': [True]}}]
+
+[FAIL] Test simple_323
+Q: [[{'role': 'user', 'content': 'Who is ranked as the top player in woman tennis?'}]]
+Model: {
+  "name": "sports_ranking.get_top_player",
+  "arguments": {
+    "sport": "woman tennis",
+    "gender": "women"
+  }
+}
+Reason: Mismatch. Arg 'sport': Model 'woman tennis' not in ['tennis']
+Truth: [{'sports_ranking.get_top_player': {'sport': ['tennis'], 'gender': ['women']}}]
+
+[FAIL] Test simple_325
+Q: [[{'role': 'user', 'content': 'Who won the last match between Chicago Bulls and Los Angeles Lakers?'}]]
+Model: {
+  "name": "sports.match_results",
+  "arguments": {
+    "team1": "Chicago Bulls",
+    "team2": "Los Angeles Lakers",
+    "season": "2023"
+  }
+}
+Reason: Mismatch. Arg 'season': Model '2023' not in ['']
+Truth: [{'sports.match_results': {'team1': ['Chicago Bulls'], 'team2': ['Los Angeles Lakers'], 'season': ['']}}]
+
+[FAIL] Test simple_327
+Q: [[{'role': 'user', 'content': 'Give me the schedule of Manchester United for the next 6 games in Premier League.'}]]
+Model: {
+  "name": "sports_team.get_schedule",
+  "arguments": {
+    "team_name": "Manchester United",
+    "num_of_games": 6,
+    "league": "Premier League",
+    "location": "London"
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'London' not in ['']
+Truth: [{'sports_team.get_schedule': {'team_name': ['Manchester United', 'Man United', 'Man U', 'MUFC'], 'num_of_games': [6], 'league': ['Premier League'], 'location': ['']}}]
+
+[FAIL] Test simple_328
+Q: [[{'role': 'user', 'content': "Find the rating and player count of the board game 'Ticket to Ride'."}]]
+Model: {
+  "name": "boardgame.get_info",
+  "arguments": {
+    "name": "name",
+    "parameters": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name of the board game."
+      },
+      {
+        "name": "parameters",
+        "type": "array",
+        "description": "Game characteristics interested."
+      },
+      {
+        "name": "language",
+        "type": "string",
+        "description": "The preferred language for the game information, default is English"
+      }
+    ]
+  },
+  "required": [
+    "name",
+    "parameters"
+  ]
+}
+Reason: Mismatch. Arg 'name': Model 'name' not in ['Ticket to Ride']
+Truth: [{'boardgame.get_info': {'name': ['Ticket to Ride'], 'parameters': [['rating', 'player count'], ['player count', 'rating']], 'language': ['', 'English']}}]
+
+[FAIL] Test simple_330
+Q: [[{'role': 'user', 'content': "What's the average review rating and the age range for the board game 'Catan'?"}]]
+Model: {
+  "name": "get_time",
+  "arguments": {
+    "location": "London",
+    "info_required": [
+      "average_review_rating",
+      "age_range",
+      "number_of_players",
+      "playing_time",
+      "genre"
+    ]
+  }
+}
+Reason: Wrong Function Name. Expected one of ['board_game_info'], got 'get_time'
+Truth: [{'board_game_info': {'game_name': ['Catan'], 'info_required': [['average_review_rating', 'age_range']]}}]
+
+[FAIL] Test simple_333
+Q: [[{'role': 'user', 'content': 'Find the high and low temperatures, humidity, and precipitation for London, United Kingdom for the next 3 days.'}]]
+Model: {
+  "name": "get_weather_forecast",
+  "arguments": {
+    "location": "London",
+    "days": 3,
+    "details": [
+      "high_low_temperature",
+      "humidity",
+      "precipitation"
+    ]
+  }
+}
+Reason: Wrong Function Name. Expected one of ['detailed_weather_forecast'], got 'get_weather_forecast'
+Truth: [{'detailed_weather_forecast': {'location': ['London, United Kingdom', 'London'], 'days': [3], 'details': [['high_low_temperature', 'humidity', 'precipitation']]}}]
+
+[FAIL] Test simple_334
+Q: [[{'role': 'user', 'content': 'Check who is the winner in a game of blackjack given player having A and 10, dealer having 10 and 9. The Ace is considered 1.'}]]
+Model: {
+  "name": "blackjack.check_winner",
+  "arguments": {
+    "player_cards": ["A", "10"],
+    "dealer_cards": ["10", "9"]
+  }
+}
+Reason: Mismatch. Arg 'ace_value': Model 'None' not in [1]
+Truth: [{'blackjack.check_winner': {'player_cards': [['A', '10']], 'dealer_cards': [['10', '9']], 'ace_value': [1]}}]
+
+[FAIL] Test simple_337
+Q: [[{'role': 'user', 'content': "In a texas holdem game, Who won in the poker game with players Alex, Sam, Robert and Steve given the cards Alex':['A of spades', 'K of spades'], 'Sam': ['2 of diamonds', '3 of clubs'], 'Robert': ['Q of hearts', '10 of hearts'], 'Steve': ['4 of spades', '5 of spades']?"}]]
+Model: {
+  "name": "poker_game_winner",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "players": ["Alex", "Sam", "Robert", "Steve"],
+      "cards": {
+        "Alex": ["A of spades", "K of spades"],
+        "Sam": ["2 of diamonds", "3 of clubs"],
+        "Robert": ["Q of hearts", "10 of hearts"],
+        "Steve": ["4 of spades", "5 of spades"]
+      },
+      "type": "dict"
+    }
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'poker_game_winner': {'players': [['Alex', 'Sam', 'Robert', 'Steve']], 'cards': [{'Alex': [['A of spades', 'K of spades']], 'Sam': [['2 of diamonds', '3 of clubs']], 'Robert': [['Q of hearts', '10 of hearts']], 'Steve': [['4 of spades', '5 of spades']]}], 'type': ['Texas Holdem', '']}}]
+
+[FAIL] Test simple_342
+Q: [[{'role': 'user', 'content': "Find all multi-player games released in 2019 with an ESRB rating of 'Everyone'"}]]
+Model: {
+  "name": "game_list.get_games",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "release_year": 2019,
+      "multiplayer": true,
+      "ESRB_rating": "Everyone"
+    },
+    "required": [
+      "release_year",
+      "multiplayer",
+      "ESRB_rating"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'game_list.get_games': {'release_year': [2019], 'multiplayer': [True], 'ESRB_rating': ['Everyone']}}]
+
+[FAIL] Test simple_344
+Q: [[{'role': 'user', 'content': "What's the power rating for the Weapon 'Guardian Sword+' in the game 'Legend of Zelda: Breath of the Wild'?"}]]
+Model: {
+  "name": "get_game_item_stats",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "game": "Legend of Zelda: Breath of the Wild",
+      "item": "Guardian Sword+",
+      "stat": "Power"
+    },
+    "required": [
+      "game",
+      "item",
+      "stat"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'get_game_item_stats': {'game': ['Legend of Zelda: Breath of the Wild'], 'item': ['Guardian Sword+'], 'stat': ['Power', 'power', 'power rating']}}]
+
+[FAIL] Test simple_345
+Q: [[{'role': 'user', 'content': 'Find the value of a vintage Super Mario Bros. game from 1985 like new.'}]]
+Model: {
+  "name": "game_valuation",
+  "arguments": {
+    "game_name": "Super Mario Bros.",
+    "release_year": 1985
+  }
+}
+Reason: Mismatch. Arg 'condition': Model 'None' not in ['Like New', 'New']
+Truth: [{'game_valuation': {'game_name': ['Super Mario Bros.'], 'release_year': [1985], 'condition': ['Like New', 'New']}}]
+
+[FAIL] Test simple_347
+Q: [[{'role': 'user', 'content': 'Get me the details of the last game played by Liverpool F.C. Include its statistics.'}]]
+Model: {
+  "name": "soccer.get_last_match",
+  "arguments": {
+    "team_name": "Liverpool F.C."
+  }
+}
+Reason: Mismatch. Arg 'include_stats': Model 'None' not in [True]
+Truth: [{'soccer.get_last_match': {'team_name': ['Liverpool F.C.', 'Liverpool'], 'include_stats': [True]}}]
+
+[FAIL] Test simple_349
+Q: [[{'role': 'user', 'content': "Find the highest score achieved by any player in the online game 'Overwatch' on PC globally."}]]
+Model: {
+  "name": "game_score.highest",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "game": "Overwatch",
+      "platform": "PC",
+      "region": "Global"
+    },
+    "required": [
+      "game",
+      "platform",
+      "region"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'game_score.highest': {'game': ['Overwatch'], 'platform': ['PC'], 'region': ['Global', '']}}]
+
+[FAIL] Test simple_353
+Q: [[{'role': 'user', 'content': 'What are some gluten-free recipes for dinner?'}]]
+Model: {
+  "name": "find_recipes",
+  "arguments": {
+    "diet": "gluten-free",
+    "meal_type": "dinner",
+    "ingredients": "vegan"
+  }
+}
+Reason: Mismatch. Arg 'ingredients': Model 'vegan' not in ['']
+Truth: [{'find_recipes': {'diet': ['gluten-free'], 'meal_type': ['dinner'], 'ingredients': ['']}}]
+
+[FAIL] Test simple_354
+Q: [[{'role': 'user', 'content': 'Find a vegan soup recipe that takes under 30 minutes to make.'}]]
+Model: {
+  "name": "get_vegan_recipe",
+  "arguments": {
+    "dish_type": "soup",
+    "cooking_time": 30,
+    "ingredient_preference": "not use it"
+  }
+}
+Reason: Mismatch. Arg 'ingredient_preference': Model 'not use it' not in ['']
+Truth: [{'get_vegan_recipe': {'dish_type': ['soup'], 'cooking_time': [30], 'ingredient_preference': ['']}}]
+
+[FAIL] Test simple_355
+Q: [[{'role': 'user', 'content': 'How many calories in the Beef Lasagna Recipe from Foodnetwork.com?'}]]
+Model: {
+  "name": "recipe_info.get_calories",
+  "arguments": {
+    "website": "Foodnetwork.com",
+    "recipe": "Beef Lasagna",
+    "optional_meal_time": "Breakfast"
+  }
+}
+Reason: Mismatch. Arg 'optional_meal_time': Model 'Breakfast' not in ['']
+Truth: [{'recipe_info.get_calories': {'website': ['Foodnetwork.com'], 'recipe': ['Beef Lasagna'], 'optional_meal_time': ['']}}]
+
+[FAIL] Test simple_357
+Q: [[{'role': 'user', 'content': 'Get the recipe for vegan chocolate cake including the steps for preparation.'}]]
+Model: {
+  "name": "get_recipe",
+  "arguments": {
+    "dish_name": "vegan_chocolate_cake",
+    "diet_preference": "vegan"
+  }
+}
+Reason: Mismatch. Arg 'dish_name': Model 'vegan_chocolate_cake' not in ['chocolate cake', 'vegan chocolate cake']
+Truth: [{'get_recipe': {'dish_name': ['chocolate cake', 'vegan chocolate cake'], 'diet_preference': ['vegan']}}]
+
+[FAIL] Test simple_358
+Q: [[{'role': 'user', 'content': 'Find a gluten-free cookie recipe that takes less than 30 minutes to prepare.'}]]
+Model: {
+  "name": "recipe_search",
+  "arguments": {
+    "type": "array",
+    "items": {
+      "type": "string",
+      "enum": [
+        "Gluten Free",
+        "Dairy Free",
+        "Vegan",
+        "Vegetarian"
+      ],
+      "description": "Specific dietary need."
+    },
+    "description": "Search for a cooking recipe based on specific dietary needs and time constraint.",
+    "required": [
+      "dish",
+      "diet"
+    ]
+  }
+}
+Reason: Mismatch. Arg 'diet': Model 'None' not in [['Gluten Free'], ['GF'], ['gluten free']]
+Truth: [{'recipe_search': {'diet': [['Gluten Free'], ['GF'], ['gluten free']], 'time_limit': [30], 'dish': ['cookie']}}]
+
+[FAIL] Test simple_359
+Q: [[{'role': 'user', 'content': 'Give me a recipe for a vegetarian pasta with cheese for 2 servings.'}]]
+Model: {
+  "name": "vegetarian_pasta_with_cheese",
+  "arguments": {
+    "dietary_restriction": "vegetarian",
+    "ingredients": ["parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese", "parmesan cheese",
+Reason: Invalid JSON
+Truth: [{'recipe_search': {'dietary_restriction': ['Vegetarian'], 'ingredients': [['pasta', 'cheese']], 'servings': [2]}}]
+
+[FAIL] Test simple_360
+Q: [[{'role': 'user', 'content': 'Find a recipe for pasta carbonara which contains only less than 500 calories.'}]]
+Model: {
+  "name": "find_recipe",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "recipeName": "pasta carbonara",
+      "maxCalories": 500
+    },
+    "required": [
+      "recipeName"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'find_recipe': {'recipeName': ['pasta carbonara'], 'maxCalories': [500]}}]
+
+[FAIL] Test simple_361
+Q: [[{'role': 'user', 'content': 'Find Italian restaurants near New York city that serves gluten-free options.'}]]
+Model: {
+  "name": "restaurant_finder",
+  "arguments": {
+    "location": "New York City",
+    "cuisine": "Italian",
+    "diet": "Gluten-free"
+  }
+}
+Reason: Mismatch. Arg 'city': Model 'None' not in ['New York City', 'New York City, NY', 'NYC', 'New York']
+Truth: [{'restaurant_finder': {'city': ['New York City', 'New York City, NY', 'NYC', 'New York'], 'cuisine': ['Italian'], 'diet': ['Gluten-free']}}]
+
+[FAIL] Test simple_362
+Q: [[{'role': 'user', 'content': 'What are the top five sushi restaurants with high reviews i.e. above 4/5 in Tokyo?'}]]
+Model: {
+  "name": "get_best_sushi_places",
+  "arguments": {
+    "city": "Tokyo",
+    "top": 5
+  }
+}
+Reason: Mismatch. Arg 'review_rate': Model 'None' not in [4.0]
+Truth: [{'get_best_sushi_places': {'city': ['Tokyo'], 'top': [5], 'review_rate': [4.0]}}]
+
+[FAIL] Test simple_363
+Q: [[{'role': 'user', 'content': 'Find the closest sushi restaurant with a patio in Boston.'}]]
+Model: {
+  "name": "restaurant_search.find_closest",
+  "arguments": {
+    "location": "Boston",
+    "cuisine": "Sushi",
+    "amenities": ["Patio", "Wi-Fi", "Happy Hour", "Wheelchair Accessible"]
+  }
+}
+Reason: Wrong Function Name. Expected one of ['find_closest'], got 'restaurant_search.find_closest'
+Truth: [{'find_closest': {'location': ['Boston', 'Boston, MA'], 'cuisine': ['Sushi', 'sushi'], 'amenities': [['Patio']]}}]
+
+[FAIL] Test simple_364
+Q: [[{'role': 'user', 'content': 'Can I find an Italian restaurant with Gluten-free options near Brooklyn?'}]]
+Model: {
+  "name": "find_restaurant",
+  "arguments": {
+    "location": "Brooklyn",
+    "type": "string",
+    "diet_option": "gluten-free"
+  }
+}
+Reason: Mismatch. Arg 'type': Model 'string' not in ['Italian']
+Truth: [{'find_restaurant': {'location': ['Brooklyn', 'Brooklyn, NY'], 'type': ['Italian'], 'diet_option': ['Gluten-free']}}]
+
+[FAIL] Test simple_367
+Q: [[{'role': 'user', 'content': 'Find me a vegan recipe for brownies which prep time is under 30 minutes.'}]]
+Model: {
+  "name": "find_recipe",
+  "arguments": {
+    "dietary_restrictions": "vegan",
+    "recipe_type": "brownies",
+    "time": 30
+  }
+}
+Reason: Mismatch. Arg 'recipe_type': Model 'brownies' not in ['dessert']
+Truth: [{'find_recipe': {'dietary_restrictions': ['vegan'], 'recipe_type': ['dessert'], 'time': [30]}}]
+
+[FAIL] Test simple_369
+Q: [[{'role': 'user', 'content': 'Find a grocery store near me with organic fruits and vegetables in Houston.'}]]
+Model: {
+  "name": "grocery_store.find_nearby",
+  "arguments": {
+    "location": "Houston, TX",
+    "categories": [
+      "Organic",
+      "Vegetables",
+      "Fruits",
+      "Dairy",
+      "Seafood",
+      "Bakery"
+    ]
+  }
+}
+Reason: Mismatch. Arg 'categories': Model '['Organic', 'Vegetables', 'Fruits', 'Dairy', 'Seafood', 'Bakery']' not in [['Organic', 'Vegetables', 'Fruits'], ['Organic', 'Fruits', 'Vegetables'], ['Vegetables', 'Fruits', 'Organic'], ['Fruits', 'Vegetables', 'Organic'], ['Fruits', 'Organic', 'Vegetables'], ['Vegetables', 'Organic', 'Fruits']]
+Truth: [{'grocery_store.find_nearby': {'location': ['Houston', 'Houston, TX'], 'categories': [['Organic', 'Vegetables', 'Fruits'], ['Organic', 'Fruits', 'Vegetables'], ['Vegetables', 'Fruits', 'Organic'], ['Fruits', 'Vegetables', 'Organic'], ['Fruits', 'Organic', 'Vegetables'], ['Vegetables', 'Organic', 'Fruits']]}}]
+
+[FAIL] Test simple_370
+Q: [[{'role': 'user', 'content': 'Order three bottles of olive oil and a five pound bag of rice from Safeway in Palo Alto.'}]]
+Model: {
+  "name": "safeway.order",
+  "arguments": {
+    "location": "Palo Alto",
+    "items": ["olive oil", "five pound bag of rice"],
+    "quantity": [3, 5]
+  }
+}
+Reason: Mismatch. Arg 'items': Model '['olive oil', 'five pound bag of rice']' not in [['olive oil', 'rice'], ['olive oil', 'bag of rice']]
+Truth: [{'safeway.order': {'location': ['Palo Alto', 'Palo Alto, CA'], 'items': [['olive oil', 'rice'], ['olive oil', 'bag of rice']], 'quantity': [[3, 1]]}}]
+
+[FAIL] Test simple_372
+Q: [[{'role': 'user', 'content': 'Find the top five organic bananas brands on the basis of rating from Whole Foods store.'}]]
+Model: {
+  "name": "whole_foods.find_top_brands",
+  "arguments": {
+    "product": "organic bananas",
+    "number": 5,
+    "organic": true
+  }
+}
+Reason: Mismatch. Arg 'product': Model 'organic bananas' not in ['bananas']
+Truth: [{'whole_foods.find_top_brands': {'product': ['bananas'], 'number': [5, ''], 'organic': [True]}}]
+
+[FAIL] Test simple_373
+Q: [[{'role': 'user', 'content': 'I want to buy apples, rice, and 12 pack of bottled water from a Walmart near San Jose. Show me the product information and stock availability.'}]]
+Model: {
+  "name": "walmart.purchase",
+  "arguments": {
+    "loc": "San Jose",
+    "product_list": ["apples", "rice", "12 pack of bottled water"],
+    "pack_size": 1
+  }
+}
+Reason: Mismatch. Arg 'product_list': Model '['apples', 'rice', '12 pack of bottled water']' not in [['apples', 'rice', 'bottled water'], ['apples', 'rice', 'water']]
+Truth: [{'walmart.purchase': {'loc': ['San Jose', 'San Jose, CA'], 'product_list': [['apples', 'rice', 'bottled water'], ['apples', 'rice', 'water']], 'pack_size': [[1, 1, 12]]}}]
+
+[FAIL] Test simple_374
+Q: [[{'role': 'user', 'content': 'Check the amount of protein, calories and carbs in an avocado from Walmart.'}]]
+Model: {
+  "name": "grocery_info.nutritional_info",
+  "arguments": {
+    "store": "Walmart",
+    "food": "Avocado",
+    "information": [
+      "Protein: 0.5g",
+      "Calories: 100kcal",
+      "Carbohydrates: 0g",
+      "Fat: 0g"
+    ]
+  }
+}
+Reason: Mismatch. Arg 'information': Model '['Protein: 0.5g', 'Calories: 100kcal', 'Carbohydrates: 0g', 'Fat: 0g']' not in [['Protein', 'Calories', 'Carbohydrates']]
+Truth: [{'grocery_info.nutritional_info': {'store': ['Walmart'], 'food': ['avocado', 'Avocado'], 'information': [['Protein', 'Calories', 'Carbohydrates']]}}]
+
+[FAIL] Test simple_375
+Q: [[{'role': 'user', 'content': 'Check the total price for three pumpkins and two dozen eggs at Walmart.'}]]
+Model: {
+  "name": "walmart.check_price",
+  "arguments": {
+    "items": ["pumpkin", "12"],
+    "quantities": [1, 2],
+    "store_location": "Walmart"
+  }
+}
+Reason: Mismatch. Arg 'items': Model '['pumpkin', '12']' not in [['pumpkins', 'eggs'], ['pumpkin', 'dozen eggs']]
+Truth: [{'walmart.check_price': {'items': [['pumpkins', 'eggs'], ['pumpkin', 'dozen eggs']], 'quantities': [[3, 24], [3, 2]], 'store_location': ['']}}]
+
+[FAIL] Test simple_376
+Q: [[{'role': 'user', 'content': 'What time is it currently in London, UK in 24 hour format?'}]]
+Model: {
+  "name": "get_time",
+  "arguments": {
+    "location": "London",
+    "display_format": "24h"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['time_zone_converter'], got 'get_time'
+Truth: [{'time_zone_converter': {'city': ['London'], 'country': ['UK', 'United Kingdom'], 'display_format': ['24h', '24 hour']}}]
+
+[FAIL] Test simple_377
+Q: [[{'role': 'user', 'content': 'What is the current time in Sydney, Australia?'}]]
+Model: {
+  "name": "get_time",
+  "arguments": {
+    "location": "Sydney",
+    "format": "HH:MM:SS"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['get_current_time'], got 'get_time'
+Truth: [{'get_current_time': {'city': ['Sydney'], 'country': ['Australia'], 'format': ['', 'HH:MM:SS']}}]
+
+[FAIL] Test simple_379
+Q: [[{'role': 'user', 'content': "What's the current time in Sydney, Australia?"}]]
+Model: {
+  "name": "get_time",
+  "arguments": {
+    "location": "Sydney",
+    "country": "Australia",
+    "timezone": "Australia/Sydney"
+  }
+}
+Reason: Wrong Function Name. Expected one of ['get_current_time'], got 'get_time'
+Truth: [{'get_current_time': {'location': ['Sydney'], 'country': ['Australia', 'Australia/Sydney'], 'timezone': ['']}}]
+
+[FAIL] Test simple_380
+Q: [[{'role': 'user', 'content': 'Book a single room at a pet friendly hotel near Manhattan, New York for 3 nights starting from March 10th, 2023.'}]]
+Model: {
+  "name": "hotel_booking",
+  "arguments": {
+    "location": "New York",
+    "room_type": "single",
+    "duration": 3,
+    "start_date": "March 10th, 2023",
+    "preferences": {
+      "pet_friendly": "yes"
+    }
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'New York' not in ['Manhattan, New York', 'Manhattan, NY', 'NYC', 'New York City']
+Truth: [{'hotel_booking': {'location': ['Manhattan, New York', 'Manhattan, NY', 'NYC', 'New York City'], 'room_type': ['single'], 'duration': [3], 'start_date': ['2023-03-10', '03/10/2023', 'Mar.10,2023', 'March 10th, 2023', 'March 10th,2023', 'March10th, 2023', 'March10th,2023'], 'preferences': [['pet_friendly']]}}]
+
+[FAIL] Test simple_382
+Q: [[{'role': 'user', 'content': 'Book a single room for two nights at the Hilton Hotel in Chicago, starting from 10th December 2022.'}]]
+Model: {
+  "name": "book_hotel",
+  "arguments": {
+    "hotel_name": "Hilton Hotel",
+    "location": "Chicago",
+    "room_type": "double",
+    "start_date": "2022-12-10",
+    "nights": 2
+  }
+}
+Reason: Mismatch. Arg 'room_type': Model 'double' not in ['single']
+Truth: [{'book_hotel': {'hotel_name': ['Hilton Hotel', 'Hilton'], 'location': ['Chicago'], 'room_type': ['single'], 'start_date': ['2022-12-10', '10/12/2022', 'Dec 10, 2022', 'December 10, 2022'], 'nights': [2]}}]
+
+[FAIL] Test simple_383
+Q: [[{'role': 'user', 'content': 'I would like to book a single room for two nights at The Plaza hotel.'}]]
+Model: {
+  "name": "book_room",
+  "arguments": {
+    "hotel_name": "The Plaza",
+    "room_type": "suite",
+    "num_nights": 2
+  }
+}
+Reason: Mismatch. Arg 'room_type': Model 'suite' not in ['Single', 'single']
+Truth: [{'book_room': {'hotel_name': ['The Plaza'], 'room_type': ['Single', 'single'], 'num_nights': [2]}}]
+
+[FAIL] Test simple_386
+Q: [[{'role': 'user', 'content': 'Book a luxury room in Hotel Paradise, Las Vegas, with a city view for 3 days starting from May 12, 2022.'}]]
+Model: {
+  "name": "book_hotel",
+  "arguments": {
+    "hotel_name": "Hotel Paradise",
+    "location": "Las Vegas",
+    "room_type": "Luxury",
+    "start_date": "2022-05-12",
+    "stay_duration": 3
+  }
+}
+Reason: Mismatch. Arg 'view': Model 'None' not in ['city view', 'city']
+Truth: [{'book_hotel': {'hotel_name': ['Hotel Paradise'], 'location': ['Las Vegas', 'LV'], 'room_type': ['luxury', 'Luxury'], 'start_date': ['05-12-2022', '2022-05-12', '12/05/2022', 'May.12,2022', 'May 12, 2022'], 'stay_duration': [3], 'view': ['city view', 'city']}}]
+
+[FAIL] Test simple_387
+Q: [[{'role': 'user', 'content': 'Book a hotel room at the Plaza Hotel in New York for 3 nights starting from 1st June 2022'}]]
+Model: {
+  "name": "hotel_booking",
+  "arguments": {
+    "hotel_name": "Plaza Hotel",
+    "location": "New York",
+    "start_date": "2022-06-01",
+    "end_date": "2022-06-03"
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'New York' not in ['New York City, NY', 'New York, NY']
+Truth: [{'hotel_booking': {'hotel_name': ['Plaza Hotel'], 'location': ['New York City, NY', 'New York, NY'], 'start_date': ['2022-06-01', '06/01/2022', 'Jun.1,2022'], 'end_date': ['2022-06-04', '06/04/2022', 'Jun.4,2022'], 'rooms': [1, '']}}]
+
+[FAIL] Test simple_392
+Q: [[{'role': 'user', 'content': 'Get me the latest exchange rate from British Pounds to Japanese Yen.'}]]
+Model: {
+  "name": "latest_exchange_rate",
+  "arguments": {
+    "type": "dict",
+    "properties": {
+      "source_currency": "GBP",
+      "target_currency": "JPY",
+      "amount": 1
+    },
+    "required": [
+      "source_currency",
+      "target_currency"
+    ]
+  }
+}
+Reason: Model generated a Schema definition instead of values.
+Truth: [{'latest_exchange_rate': {'source_currency': ['GBP', 'British Pounds', 'Pounds Sterling'], 'target_currency': ['JPY', 'Japanese Yen'], 'amount': ['', 1.0]}}]
+
+[FAIL] Test simple_394
+Q: [[{'role': 'user', 'content': 'Get me the travel distance and duration from the Eiffel Tower to the Louvre Museum'}]]
+Model: {
+  "name": "maps.get_distance_duration",
+  "arguments": {
+    "start_location": "Paris",
+    "end_location": "Paris",
+    "traffic": false
+  }
+}
+Reason: Mismatch. Arg 'start_location': Model 'Paris' not in ['Eiffel Tower']
+Truth: [{'maps.get_distance_duration': {'start_location': ['Eiffel Tower'], 'end_location': ['Louvre Museum'], 'traffic': ['', False]}}]
+
+[FAIL] Test simple_395
+Q: [[{'role': 'user', 'content': 'Find the nearest parking lot within 2 miles of Central Park in New York.'}]]
+Model: {
+  "name": "parking_lot.find_nearest",
+  "arguments": {
+    "location": "Central Park",
+    "radius": 2,
+    "type": "public"
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'Central Park' not in ['Central Park, NY']
+Truth: [{'parking_lot.find_nearest': {'location': ['Central Park, NY'], 'radius': [2], 'type': ['public', '']}}]
+
+[FAIL] Test simple_396
+Q: [[{'role': 'user', 'content': 'Find a hospital within 5 km radius around Denver, Colorado with pediatrics department.'}]]
+Model: {
+  "name": "hospital.locate",
+  "arguments": {
+    "location": "Denver",
+    "radius": 5
+  }
+}
+Reason: Mismatch. Arg 'location': Model 'Denver' not in ['Denver, Colorado', 'Denver, CO']
+Truth: [{'hospital.locate': {'location': ['Denver, Colorado', 'Denver, CO'], 'radius': [5], 'department': ['Pediatrics']}}]
+
+[FAIL] Test simple_399
+Q: [[{'role': 'user', 'content': 'Find me the best Italian restaurants in New York City with average customer ratings of more than 4 and accepts credit cards.'}]]
+Model: {
+  "name": "restaurant_search",
+  "arguments": {
+    "location": "New York City",
+    "cuisine": "Italian",
+    "rating": 4.5,
+    "accepts_credit_cards": true
+  }
+}
+Reason: Mismatch. Arg 'rating': Model '4.5' not in [4]
+Truth: [{'restaurant_search': {'location': ['New York City', 'New York City, NY', 'NYC'], 'cuisine': ['Italian'], 'rating': [4], 'accepts_credit_cards': [True]}}]
+
+==============================
+Final Results (1000 samples)
+==============================
+Syntax Score:   389/1000 (38.9%)
+Accuracy Score: 230/1000 (23.0%)
