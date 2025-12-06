@@ -7,11 +7,12 @@ from data_prep import format_glaive
 from rewards import (
     xml_count_reward, 
     json_format_reward, 
-    schema_penalty_reward, 
+    schema_penalty_reward, # <--- NEW
     exact_match_reward
 )
 from utils import ClearCacheCallback
 from datetime import datetime
+
 # Initialize WandB if requested
 if config.REPORT_TO == "wandb":
     import wandb
@@ -49,6 +50,7 @@ def main():
         num_generations=config.NUM_GENERATIONS,
         max_steps=config.MAX_STEPS,
         save_steps=config.SAVE_STEPS,
+        save_total_limit=3,
         bf16=config.USE_BF16,
         dataloader_num_workers=0, 
         dataloader_pin_memory=False, 
@@ -62,7 +64,7 @@ def main():
             json_format_reward, 
             exact_match_reward, 
             xml_count_reward, 
-            schema_penalty_reward
+            schema_penalty_reward # <--- Added here
         ],
         args=training_args,
         train_dataset=dataset,
@@ -70,9 +72,9 @@ def main():
         callbacks=[ClearCacheCallback()]
     )
 
-    trainer.train(resume_from_checkpoint=True)
+    trainer.train()
     trainer.save_model(f"{config.OUTPUT_DIR}/final")
-    print("Done!")
+    print("Done! Check your WandB dashboard for graphs.")
 
 if __name__ == "__main__":
     main()

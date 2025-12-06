@@ -15,7 +15,7 @@ def xml_count_reward(completions, **kwargs):
 
 def schema_penalty_reward(completions, **kwargs):
     """
-    Penalizes the model if it hallucinates a JSON Schema 
+    CRITICAL FIX: Penalizes the model if it hallucinates a JSON Schema 
     (e.g. "properties": {...}) instead of a Function Call.
     """
     rewards = []
