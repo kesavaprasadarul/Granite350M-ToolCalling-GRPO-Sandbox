@@ -1,3 +1,4 @@
+import os
 from datasets import load_dataset
 from trl import GRPOTrainer, GRPOConfig
 from peft import LoraConfig
@@ -6,28 +7,31 @@ from data_prep import format_glaive
 from rewards import (
     xml_count_reward, 
     json_format_reward, 
-    soft_format_reward, 
+    schema_penalty_reward, 
     exact_match_reward
 )
 from utils import ClearCacheCallback
+from datetime import datetime
+# Initialize WandB if requested
+if config.REPORT_TO == "wandb":
+    import wandb
+    wandb.init(project=config.WANDB_PROJECT, name=f"r1-style-{datetime.now().strftime('%Y%m%d-%H%M%S')}")
 
 def main():
     print("Loading Dataset...")
-    # Load raw dataset
-    dataset = load_dataset(config.DATASET_ID, split="train").select(range(config.NUM_DATA_SAMPLES))
+    dataset = load_dataset(config.DATASET_ID, split="train")
+    
+    if config.NUM_DATA_SAMPLES is not None:
+        dataset = dataset.select(range(config.NUM_DATA_SAMPLES))
     
     print("Formatting Data (Cache Disabled)...")
-    # CRITICAL CHANGE: load_from_cache_file=False ensures your print statements show up
-    # and the new logic is actually applied.
     dataset = dataset.map(
         format_glaive, 
         batched=True, 
-        batch_size=100, # Smaller batch size for better debugging visibility
+        batch_size=100, 
         remove_columns=dataset.column_names,
         load_from_cache_file=False 
     )
-
-    print(f"Starting Training with {len(dataset)} samples...")
 
     peft_config = LoraConfig(
         r=16, 
@@ -44,10 +48,12 @@ def main():
         gradient_accumulation_steps=config.GRADIENT_ACCUMULATION,
         num_generations=config.NUM_GENERATIONS,
         max_steps=config.MAX_STEPS,
+        save_steps=config.SAVE_STEPS,
         bf16=config.USE_BF16,
         dataloader_num_workers=0, 
         dataloader_pin_memory=False, 
-        report_to="none"
+        report_to=config.REPORT_TO,  # <--- Linked to Config
+        logging_steps=config.LOGGING_STEPS
     )
 
     trainer = GRPOTrainer(
@@ -56,7 +62,7 @@ def main():
             json_format_reward, 
             exact_match_reward, 
             xml_count_reward, 
-            soft_format_reward
+            schema_penalty_reward
         ],
         args=training_args,
         train_dataset=dataset,
@@ -64,9 +70,7 @@ def main():
         callbacks=[ClearCacheCallback()]
     )
 
-    trainer.train()
-    
-    print("Saving Model...")
+    trainer.train(resume_from_checkpoint=True)
     trainer.save_model(f"{config.OUTPUT_DIR}/final")
     print("Done!")
 
